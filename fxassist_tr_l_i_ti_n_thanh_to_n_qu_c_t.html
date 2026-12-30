@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FXAssist — Trợ Lý Đổi Tiền &amp; Thanh Toán Quốc Tế</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       ELEVATED BLUE FINTECH DESIGN TOKENS (LIGHT & DARK MODE)
+       ===================================================================== */
+    :root {
+      --bg-canvas: #EEF4FC;
+      --bg-mesh:
+        radial-gradient(920px 460px at 8% -4%, rgba(59, 130, 246, 0.14), transparent 62%),
+        radial-gradient(860px 420px at 94% -6%, rgba(14, 165, 233, 0.13), transparent 60%),
+        radial-gradient(760px 380px at 50% 104%, rgba(99, 102, 241, 0.08), transparent 65%);
+      --bg-header: rgba(255, 255, 255, 0.82);
+      --border-header: rgba(37, 99, 235, 0.12);
+
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4F8FF;
+      --bg-popover: #FFFFFF;
+      --border: rgba(191, 219, 254, 0.85);
+      --border-strong: #B8D2FA;
+      --shadow-card: 0 1px 2px rgba(15, 35, 75, 0.04), 0 8px 28px -8px rgba(29, 78, 216, 0.09);
+      --shadow-popover: 0 18px 44px -10px rgba(15, 35, 75, 0.22), 0 0 0 1px rgba(191, 219, 254, 0.9);
+      --shadow-hero: 0 22px 48px -16px rgba(10, 36, 99, 0.42);
+      --shadow-btn: 0 4px 14px -2px rgba(37, 99, 235, 0.35);
+
+      --text-main: #0B1B3B;
+      --text-sub: #334155;
+      --text-muted: #64748B;
+
+      --navy: #0A2463;
+      --cobalt: #1E40AF;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --azure: #3B82F6;
+      --sky: #0EA5E9;
+      --ice: #EFF6FF;
+      --ice-sky: #E0F2FE;
+
+      --hero-grad: linear-gradient(135deg, #0A2463 0%, #1D4ED8 52%, #0284C7 100%);
+      --btn-grad: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --emerald-text: #047857;
+
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #B45309;
+
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --rose-text: #BE123C;
+
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --indigo-text: #4338CA;
+
+      --grid-line: #E2ECFC;
+      --track: #E7F0FD;
+      --flag-ring: 0 0 0 1px rgba(15, 23, 42, 0.14);
+
+      --r-xl: 24px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 11px;
+    }
+
+    html.dark {
+      --bg-canvas: #060E21;
+      --bg-mesh:
+        radial-gradient(960px 460px at 10% -4%, rgba(37, 99, 235, 0.22), transparent 62%),
+        radial-gradient(880px 420px at 90% -8%, rgba(14, 165, 233, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 50% 106%, rgba(79, 70, 229, 0.12), transparent 65%);
+      --bg-header: rgba(10, 20, 44, 0.84);
+      --border-header: rgba(59, 130, 246, 0.26);
+
+      --bg-card: #0D1933;
+      --bg-subtle: #0A142A;
+      --bg-popover: #102040;
+      --border: rgba(96, 165, 250, 0.18);
+      --border-strong: rgba(96, 165, 250, 0.34);
+      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(96, 165, 250, 0.08);
+      --shadow-popover: 0 22px 48px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(96, 165, 250, 0.28);
+      --shadow-hero: 0 24px 52px -18px rgba(0, 0, 0, 0.72);
+
+      --text-main: #F1F5F9;
+      --text-sub: #CBD5E1;
+      --text-muted: #8DA2C0;
+
+      --primary: #3B82F6;
+      --primary-dark: #2563EB;
+      --sky: #38BDF8;
+      --ice: rgba(59, 130, 246, 0.14);
+      --ice-sky: rgba(14, 165, 233, 0.14);
+
+      --hero-grad: linear-gradient(135deg, #0F2B6B 0%, #1E40AF 55%, #0369A1 100%);
+
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.38);
+      --emerald-text: #6EE7B7;
+
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.38);
+      --amber-text: #FCD34D;
+
+      --rose: #FB7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.38);
+      --rose-text: #FDA4AF;
+
+      --indigo: #818CF8;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --indigo-border: rgba(129, 140, 248, 0.38);
+      --indigo-text: #C7D2FE;
+
+      --grid-line: rgba(96, 165, 250, 0.14);
+      --track: #081124;
+      --flag-ring: 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Inline SVG Circular Flag Container */
+    .flag-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--flag-ring);
+      background: #FFFFFF;
+      line-height: 0;
+    }
+    .flag-circle svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .dual-flags {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .dual-flags .flag-circle + .flag-circle {
+      margin-left: -9px;
+      box-shadow: 0 0 0 2px var(--bg-card), var(--flag-ring);
+    }
+    .hero-card .dual-flags .flag-circle + .flag-circle {
+      box-shadow: 0 0 0 2px #1D4ED8;
+    }
+
+    /* =====================================================================
+       STICKY FROSTED HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--bg-header);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-header);
+    }
+    .header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--btn-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-btn);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .tab-nav {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      white-space: nowrap;
+    }
+    .status-pill.loading {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .status-pill.offline {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .status-pill.live .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: var(--emerald);
+      opacity: 0.45;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .status-pill.loading .pulse-dot { background: var(--amber); }
+    .status-pill.offline .pulse-dot { background: var(--text-muted); }
+    @keyframes ping { 75%, 100% { transform: scale(1.9); opacity: 0; } }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =====================================================================
+       LAYOUT, CARDS & PRESET STRIP
+       ===================================================================== */
+    main { padding: 18px 0 38px; flex: 1; }
+
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    .presets-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(15, 35, 75, 0.04);
+      transition: all 0.18s ease;
+    }
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    html.dark .preset-chip:hover { color: var(--sky); }
+    .preset-chip.active {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+    .preset-chip.active .flag-circle {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+    }
+    .card-title {
+      margin: 0 0 3px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+    .card-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       AMOUNT INPUT & CUSTOM SEARCHABLE CURRENCY PICKERS
+       ===================================================================== */
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+    .amount-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 6px 14px;
+      transition: all 0.18s ease;
+    }
+    .amount-box:focus-within {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.13);
+    }
+    .amount-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      outline: none;
+      padding: 4px 0;
+    }
+    .amount-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cobalt);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+    html.dark .amount-unit { color: var(--sky); }
+
+    .quick-amt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .q-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--ice);
+    }
+    html.dark .q-chip:hover { color: var(--sky); }
+
+    /* Custom Currency Dropdown */
+    .pair-picker {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: end;
+      margin-top: 18px;
+    }
+    .picker-anchor { position: relative; }
+    .picker-trigger {
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: var(--r-md);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .picker-trigger:hover, .picker-trigger[aria-expanded="true"] {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .picker-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .picker-code { font-size: 14.5px; font-weight: 800; line-height: 1.1; color: var(--text-main); }
+    .picker-name {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 112px;
+      margin-top: 2px;
+    }
+    .picker-chev { color: var(--text-muted); flex-shrink: 0; transition: transform 0.2s ease; }
+    .picker-trigger[aria-expanded="true"] .picker-chev { transform: rotate(180deg); }
+
+    .picker-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(310px, 86vw);
+      background: var(--bg-popover);
+      border-radius: 16px;
+      box-shadow: var(--shadow-popover);
+      z-index: 95;
+      overflow: hidden;
+      animation: popIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .picker-popover.align-right { left: auto; right: 0; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .popover-search-wrap {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+    }
+    .popover-search {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .popover-list {
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 6px;
+      scrollbar-width: thin;
+    }
+    .popover-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 9px 10px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+    .popover-opt:hover, .popover-opt.kb-active { background: var(--ice); }
+    .popover-opt.selected {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--cobalt);
+    }
+    html.dark .popover-opt.selected { color: var(--sky); }
+    .opt-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .opt-code { font-size: 13px; font-weight: 800; line-height: 1.15; }
+    .opt-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .opt-rate { font-size: 11px; font-weight: 600; color: var(--text-muted); text-align: right; white-space: nowrap; }
+
+    .swap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 3px;
+    }
+    .swap-btn:hover { transform: scale(1.06); box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.5); }
+    .swap-btn svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .swap-btn.rotated svg { transform: rotate(180deg); }
+
+    .spot-strip {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--cobalt);
+    }
+    html.dark .spot-strip { color: var(--sky); }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .method-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 11px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .method-btn strong { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .method-btn span { font-size: 10.5px; color: var(--text-muted); line-height: 1.25; }
+    .method-btn:hover { border-color: var(--border-strong); }
+    .method-btn.active {
+      border-color: var(--primary);
+      background: var(--ice);
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.25);
+    }
+    .method-btn.active strong { color: var(--cobalt); }
+    html.dark .method-btn.active strong { color: var(--sky); }
+
+    /* =====================================================================
+       HERO RESULT SPOTLIGHT CARD
+       ===================================================================== */
+    .hero-card {
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      border-radius: var(--r-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-hero);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #E0F2FE;
+    }
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(16, 185, 129, 0.26);
+      color: #ECFDF5;
+    }
+    .hero-badge.warn {
+      background: rgba(245, 158, 11, 0.26);
+      color: #FFFBEB;
+      border-color: rgba(253, 230, 138, 0.5);
+    }
+    .hero-badge.high {
+      background: rgba(244, 63, 94, 0.28);
+      color: #FFF1F2;
+      border-color: rgba(254, 205, 211, 0.5);
+    }
+    .hero-amount-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 4px;
+    }
+    .hero-amount {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      word-break: break-word;
+    }
+    .hero-ccy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .hero-approx {
+      font-size: 13px;
+      font-weight: 600;
+      color: #BAE6FD;
+      margin-bottom: 6px;
+    }
+    .hero-note {
+      font-size: 12.5px;
+      color: rgba(224, 242, 254, 0.92);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hstat {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 14px;
+      padding: 11px 12px;
+      backdrop-filter: blur(6px);
+    }
+    .hstat-lbl { font-size: 10.5px; font-weight: 600; color: rgba(224, 242, 254, 0.88); }
+    .hstat-val { font-size: 14px; font-weight: 800; margin-top: 3px; color: #FFFFFF; }
+    .hstat-sub { font-size: 10px; color: rgba(224, 242, 254, 0.78); margin-top: 2px; }
+
+    /* =====================================================================
+       COMPARISON SECTION + STACKED BAR + SLIDERS + EXPLAINER
+       ===================================================================== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .seg-sm {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-sm-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .seg-sm-btn.active { background: var(--primary); color: #FFFFFF; }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cmp-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .cmp-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .cmp-card.selected {
+      background: var(--bg-card);
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.35);
+    }
+    .cmp-card.best { border-color: var(--emerald); }
+    .cmp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .cmp-title { font-size: 12.5px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tag-best { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .tag-mid { background: var(--ice); color: var(--cobalt); border-color: var(--border-strong); }
+    html.dark .tag-mid { color: var(--sky); }
+    .tag-warn { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .tag-high { background: var(--rose-bg); color: var(--rose-text); border-color: var(--rose-border); }
+    .tag-indigo { background: var(--indigo-bg); color: var(--indigo-text); border-color: var(--indigo-border); }
+
+    .cmp-val { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); }
+    .cmp-card.best .cmp-val { color: var(--emerald-text); }
+    .cmp-list {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cmp-row { display: flex; justify-content: space-between; gap: 6px; }
+    .cmp-row strong { color: var(--text-main); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Accordions */
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .accordion summary {
+      list-style: none;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .acc-chev { transition: transform 0.2s ease; color: var(--text-muted); flex-shrink: 0; }
+    .accordion[open] .acc-chev { transform: rotate(180deg); }
+    .accordion-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .slider-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .fee-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .fee-val { font-weight: 800; color: var(--cobalt); }
+    html.dark .fee-val { color: var(--sky); }
+    input[type="range"].fx-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+    }
+    input[type="range"].fx-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: all 0.16s ease;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Live Bid / Mid / Ask Visual Spectrum */
+    .spectrum-wrap {
+      margin: 10px 0 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .spectrum-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981 0%, #2563EB 50%, #F59E0B 100%);
+      margin: 18px 8px 10px;
+    }
+    .spec-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .spec-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+    .spec-item { padding: 4px 6px; }
+    .spec-item strong { display: block; font-size: 13px; color: var(--text-main); margin-top: 2px; }
+    .spec-item.mid { text-align: center; }
+    .spec-item.ask { text-align: right; }
+
+    /* =====================================================================
+       CROSS-RATE (BID / ASK) INTEGRATED MODULE
+       ===================================================================== */
+    .xr-accordion {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .xr-accordion[open] {
+      border-color: var(--border-strong);
+    }
+    .xr-summary {
+      list-style: none;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.16s ease;
+    }
+    .xr-summary:hover { background: var(--bg-subtle); }
+    .xr-summary::-webkit-details-marker { display: none; }
+    .xr-sum-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .xr-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--ice);
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .xr-sum-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .xr-sum-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .xr-sum-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .xr-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ice);
+      border: 1px solid var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cobalt);
+      white-space: nowrap;
+    }
+    html.dark .xr-preview-pill { color: var(--sky); }
+    .xr-accordion[open] .acc-chev { transform: rotate(180deg); }
+
+    .xr-body {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .xr-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .xr-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .xr-preset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .xr-preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--cobalt);
+      transform: translateY(-1px);
+    }
+    html.dark .xr-preset-btn:hover { color: var(--sky); }
+    .xr-preset-btn.active {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .xr-conv-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+    }
+    .xr-conv-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      transition: all 0.16s ease;
+    }
+    .xr-conv-tab small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+    .xr-conv-tab:hover { background: var(--ice); color: var(--text-main); }
+    .xr-conv-tab.active {
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    /* Typeset Fraction Formula Banner */
+    .xr-formula-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .xr-eq-card {
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .xr-eq-card.bid {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+    .xr-eq-card.ask {
+      background: var(--ice);
+      border: 1px solid var(--border-strong);
+      color: var(--cobalt);
+    }
+    html.dark .xr-eq-card.ask { color: var(--sky); }
+    .xr-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+    .xr-frac-num {
+      padding: 0 7px 3px;
+      border-bottom: 1.8px solid currentColor;
+      white-space: nowrap;
+    }
+    .xr-frac-den {
+      padding: 3px 7px 0;
+      white-space: nowrap;
+    }
+
+    /* Code Edit Row (Custom Mode) */
+    .xr-codes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .xr-code-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .xr-code-box label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .xr-code-inp {
+      width: 68px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      outline: none;
+    }
+    .xr-code-inp:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Input Pair Cards */
+    .xr-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .xr-pair-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+    }
+    .xr-pair-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .xr-pair-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .xr-field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .xr-field input {
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+      transition: all 0.16s ease;
+    }
+    .xr-field input:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+    }
+    .xr-field input[readonly] {
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    .xr-warn {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-bg);
+      color: var(--rose-text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Result Hero Banner */
+    .xr-result-hero {
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-hero);
+    }
+    .xr-res-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #E0F2FE;
+    }
+    .xr-res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .xr-kpi {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 13px;
+      padding: 12px 13px;
+      backdrop-filter: blur(6px);
+    }
+    .xr-kpi-lbl { font-size: 10.5px; font-weight: 600; color: rgba(224, 242, 254, 0.9); }
+    .xr-kpi-val { font-size: 20px; font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+    .xr-kpi-sub { font-size: 10.5px; color: rgba(224, 242, 254, 0.8); margin-top: 2px; }
+
+    /* Step-by-step & Practical Two-Way Row */
+    .xr-steps {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      line-height: 1.55;
+    }
+    .xr-steps strong { color: var(--text-main); }
+
+    .xr-practical {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 15px;
+    }
+    .xr-prac-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .xr-prac-amt-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+    .xr-prac-amt-wrap input {
+      width: 110px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+      text-align: right;
+    }
+    .xr-prac-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .xr-prac-box {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .xr-prac-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .xr-prac-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .xr-prac-path {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       MULTI-CURRENCY INSTANT GRID
+       ===================================================================== */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 11px;
+      margin-top: 14px;
+    }
+    .m-tile {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .m-tile:hover {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(37, 99, 235, 0.32);
+    }
+    .m-tile.active {
+      border-color: var(--primary);
+      background: var(--ice);
+    }
+    .m-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .m-code { font-size: 13.5px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+    .m-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .m-val { font-size: 15.5px; font-weight: 800; color: var(--cobalt); }
+    html.dark .m-val { color: var(--sky); }
+    .m-rate { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+
+    /* =====================================================================
+       TAB 2: NÊN CHỐT HAY CHỜ?
+       ===================================================================== */
+    .pair-header-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 22px;
+      margin-bottom: 18px;
+    }
+    .pair-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+    .pair-title { font-size: 17px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+
+    .signal-card {
+      border-radius: var(--r-xl);
+      padding: 22px 24px;
+      border: 1.5px solid var(--emerald-border);
+      background: var(--emerald-bg);
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 20px;
+      align-items: center;
+    }
+    .signal-card.amber { border-color: var(--amber-border); background: var(--amber-bg); }
+    .signal-card.rose { border-color: var(--rose-border); background: var(--rose-bg); }
+    .sig-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .signal-card.amber .sig-pill { background: var(--amber); }
+    .signal-card.rose .sig-pill { background: var(--rose); }
+    .sig-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--text-main); }
+    .sig-desc { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+
+    .gauge-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .gauge-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981 0%, #F59E0B 50%, #F43F5E 100%);
+      margin: 14px 0 8px;
+    }
+    .gauge-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--navy);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      transition: left 0.35s ease;
+    }
+    html.dark .gauge-marker { border-color: var(--sky); }
+    .gauge-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 18px; font-weight: 800; color: var(--text-main); margin-top: 4px; }
+    .kpi-delta { font-size: 11px; font-weight: 700; margin-top: 3px; }
+
+    .chart-wrap { position: relative; width: 100%; }
+    .spot-tip {
+      position: absolute;
+      pointer-events: none;
+      transform: translate(-50%, -115%);
+      background: #0B1B3B;
+      color: #FFFFFF;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(11, 27, 59, 0.42);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      white-space: nowrap;
+      z-index: 20;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .fwd-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-bg);
+      color: var(--text-main);
+    }
+    .fwd-note.amber { border-color: var(--amber-border); background: var(--amber-bg); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0B1B3B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(11, 27, 59, 0.4);
+      border: 1px solid rgba(147, 197, 253, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .fade-in { animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .signal-card { grid-template-columns: 1fr; }
+      .sliders-grid { grid-template-columns: 1fr; }
+      .xr-formula-banner, .xr-inputs-grid, .xr-prac-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .tab-nav { order: 3; width: 100%; }
+      .tab-btn { flex: 1; font-size: 12.5px; padding: 8px 10px; }
+      .hero-stats, .cmp-grid, .two-col, .three-col, .xr-conv-tabs, .xr-res-grid, .xr-codes-row { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .pair-picker { grid-template-columns: 1fr auto 1fr; gap: 7px; }
+      .picker-name { max-width: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- STICKY FROSTED HEADER                                               -->
+  <!-- =================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="switchTab('convert')">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9h13l-3.5-3.5"></path>
+            <path d="M18 15H5l3.5 3.5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">FXAssist</div>
+          <div class="brand-sub">Đổi tiền &amp; thanh toán quốc tế</div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="Điều hướng chính">
+        <button id="tab-convert" class="tab-btn active" onclick="switchTab('convert')">Tỷ giá</button>
+        <button id="tab-timing" class="tab-btn" onclick="switchTab('timing')">Tư vấn &amp; quyết định</button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="status-pill" class="status-pill loading" title="Đang kết nối tỷ giá thời gian thực">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Đang cập nhật...</span>
+        </div>
+        <button id="refresh-btn" class="icon-btn" onclick="fetchLiveRates(true)" title="Cập nhật tỷ giá ngay" aria-label="Cập nhật tỷ giá ngay">
+          <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================= -->
+    <!-- TAB 1: ĐỔI TIỀN & SO SÁNH                                         -->
+    <!-- ================================================================= -->
+    <section id="view-convert" class="fade-in">
+      <!-- Quick Example Preset Strip with inline SVG flags -->
+      <div id="presets-bar" class="presets-bar"></div>
+
+      <div class="grid-main">
+        <!-- LEFT COLUMN: INPUT & CURRENCY PICKERS -->
+        <div class="card">
+          <div class="field-label">
+            <span>Số tiền cần quy đổi</span>
+            <span id="amount-echo" class="tabular" style="text-transform:none;color:var(--primary);font-weight:700">10.000 VND</span>
+          </div>
+          <div class="amount-box">
+            <input id="amount-input" class="amount-input tabular" type="text" inputmode="decimal" value="10.000" oninput="onAmountInput(this)" onblur="onAmountBlur(this)" aria-label="Nhập số tiền cần quy đổi" />
+            <span id="amount-unit" class="amount-unit"></span>
+          </div>
+          <div id="quick-amt-row" class="quick-amt-row"></div>
+
+          <!-- Custom Searchable From/To Dropdowns -->
+          <div class="pair-picker">
+            <div class="picker-anchor" id="anchor-from">
+              <div class="field-label" style="margin-bottom:5px">Từ</div>
+              <button type="button" id="trigger-from" class="picker-trigger" aria-expanded="false" aria-haspopup="listbox" onclick="togglePicker('from', event)"></button>
+              <div id="popover-from" class="picker-popover hidden" role="listbox"></div>
+            </div>
+
+            <button type="button" id="swap-btn" class="swap-btn" onclick="swapPair()" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9h13l-3.5-3.5"></path>
+                <path d="M18 15H5l3.5 3.5"></path>
+              </svg>
+            </button>
+
+            <div class="picker-anchor" id="anchor-to">
+              <div class="field-label" style="margin-bottom:5px">Sang</div>
+              <button type="button" id="trigger-to" class="picker-trigger" aria-expanded="false" aria-haspopup="listbox" onclick="togglePicker('to', event)"></button>
+              <div id="popover-to" class="picker-popover align-right hidden" role="listbox"></div>
+            </div>
+          </div>
+
+          <!-- Read-only Mid-Market Spot Strip -->
+          <div id="spot-strip" class="spot-strip tabular"></div>
+
+          <!-- Payment Method Pill Selector -->
+          <div class="field-label" style="margin-top:18px;margin-bottom:6px">Phương thức thanh toán</div>
+          <div class="method-grid">
+            <button id="mbtn-transfer" class="method-btn active" onclick="setMethod('transfer')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/></svg>
+              <strong>Chuyển khoản</strong>
+              <span>Ngân hàng</span>
+            </button>
+            <button id="mbtn-card" class="method-btn" onclick="setMethod('card')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <strong>Thẻ tín dụng</strong>
+              <span>Visa / Master</span>
+            </button>
+            <button id="mbtn-cash" class="method-btn" onclick="setMethod('cash')">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <strong>Tiền mặt</strong>
+              <span>Quầy thu đổi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: HERO SPOTLIGHT + COMPARISON -->
+        <div class="stack">
+          <div class="hero-card">
+            <svg class="hero-deco" viewBox="0 0 640 280" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="560" cy="40" r="160" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+              <circle cx="560" cy="40" r="220" fill="none" stroke="#7DD3FC" stroke-width="1" />
+              <path d="M0 240 Q 220 170, 440 230 T 640 190 L 640 280 L 0 280 Z" fill="rgba(255,255,255,0.12)" />
+            </svg>
+            <div class="hero-content">
+              <div class="hero-top">
+                <div class="hero-pill-row">
+                  <span id="hero-dual-flags" class="dual-flags"></span>
+                  <span id="hero-method-lbl">Chuyển khoản ngân hàng</span>
+                </div>
+                <span id="hero-badge" class="hero-badge">Tiết kiệm nhất</span>
+              </div>
+
+              <div class="hero-amount-row">
+                <div id="hero-amount" class="hero-amount tabular">0,3898</div>
+                <div id="hero-ccy-pill" class="hero-ccy-pill"></div>
+              </div>
+              <div id="hero-approx" class="hero-approx tabular hidden">≈ 0,39 USD</div>
+              <div id="hero-note" class="hero-note tabular"></div>
+
+              <div class="hero-stats">
+                <div class="hstat">
+                  <div class="hstat-lbl">Giá trị gốc (Mid-market)</div>
+                  <div id="hstat-mid" class="hstat-val tabular">—</div>
+                  <div class="hstat-sub">Chưa tính phí</div>
+                </div>
+                <div class="hstat">
+                  <div class="hstat-lbl">Chênh lệch tỷ giá (Spread)</div>
+                  <div id="hstat-spread" class="hstat-val tabular">—</div>
+                  <div id="hstat-spread-sub" class="hstat-sub">0,80%</div>
+                </div>
+                <div class="hstat">
+                  <div class="hstat-lbl">Phí giao dịch / thẻ</div>
+                  <div id="hstat-fee" class="hstat-val tabular">—</div>
+                  <div id="hstat-fee-sub" class="hstat-sub">0,00%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-METHOD COST COMPARISON -->
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="card-title">So sánh chi phí thực tế giữa 3 phương thức</h2>
+                <p class="card-sub">Bấm vào từng thẻ để xem chi tiết trên bảng kết quả phía trên.</p>
+              </div>
+              <div class="seg-sm">
+                <button id="cm-fee" class="seg-sm-btn active" onclick="setChartMode('fee')">Chỉ xem phí &amp; chênh lệch</button>
+                <button id="cm-total" class="seg-sm-btn" onclick="setChartMode('total')">Xem tổng quy đổi</button>
+              </div>
+            </div>
+
+            <svg id="bar-svg" viewBox="0 0 650 124" style="width:100%;height:auto;display:block"></svg>
+            <div class="legend-row">
+              <span id="leg-base" class="legend-item hidden"><span class="legend-dot" style="background:#93C5FD"></span>Giá trị gốc (Mid)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#D97706"></span>Chênh lệch (Spread)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#E11D48"></span>Phí giao dịch / FX thẻ</span>
+            </div>
+
+            <div id="cmp-grid" class="cmp-grid"></div>
+
+            <!-- Collapsible Fee Sliders -->
+            <details class="accordion" style="margin-top:16px">
+              <summary>
+                <span>Tùy chỉnh mức phí &amp; chênh lệch</span>
+                <svg class="acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="accordion-body">
+                <div class="sliders-grid">
+                  <div class="slider-box">
+                    <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:var(--text-main)">Chuyển khoản</div>
+                    <div class="fee-top"><span>Spread</span><span id="lbl-tr-sp" class="fee-val tabular">0,8%</span></div>
+                    <input id="inp-tr-sp" class="fx-range" type="range" min="0" max="3" step="0.1" value="0.8" oninput="onFeeChange()" />
+                    <div class="fee-top" style="margin-top:10px"><span>Phí GD</span><span id="lbl-tr-fe" class="fee-val tabular">0,0%</span></div>
+                    <input id="inp-tr-fe" class="fx-range" type="range" min="0" max="2" step="0.1" value="0" oninput="onFeeChange()" />
+                  </div>
+                  <div class="slider-box">
+                    <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:var(--text-main)">Thẻ tín dụng / ghi nợ</div>
+                    <div class="fee-top"><span>Spread</span><span id="lbl-ca-sp" class="fee-val tabular">1,0%</span></div>
+                    <input id="inp-ca-sp" class="fx-range" type="range" min="0" max="3" step="0.1" value="1.0" oninput="onFeeChange()" />
+                    <div class="fee-top" style="margin-top:10px"><span>Phí FX thẻ</span><span id="lbl-ca-fe" class="fee-val tabular">2,5%</span></div>
+                    <input id="inp-ca-fe" class="fx-range" type="range" min="0" max="5" step="0.1" value="2.5" oninput="onFeeChange()" />
+                  </div>
+                  <div class="slider-box">
+                    <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:var(--text-main)">Tiền mặt</div>
+                    <div class="fee-top"><span>Spread</span><span id="lbl-cs-sp" class="fee-val tabular">1,5%</span></div>
+                    <input id="inp-cs-sp" class="fx-range" type="range" min="0" max="4" step="0.1" value="1.5" oninput="onFeeChange()" />
+                    <div class="fee-top" style="margin-top:10px"><span>Phí quầy</span><span id="lbl-cs-fe" class="fee-val tabular">0,2%</span></div>
+                    <input id="inp-cs-fe" class="fx-range" type="range" min="0" max="2" step="0.1" value="0.2" oninput="onFeeChange()" />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:12px">
+                  <button class="btn-ghost" onclick="resetFees()">Khôi phục mặc định</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPACT BID / ASK / SPREAD EXPLAINER WITH LIVE SPECTRUM -->
+      <details class="accordion" style="margin-top:20px;background:var(--bg-card);box-shadow:var(--shadow-card)">
+        <summary>
+          <span style="display:inline-flex;align-items:center;gap:9px">
+            <span id="exp-flags" class="dual-flags"></span>
+            <span>Giải thích nhanh Bid / Ask / Spread (trong 15 giây)</span>
+          </span>
+          <svg class="acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="accordion-body">
+          <div class="spectrum-wrap">
+            <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);text-align:center" id="spec-pair-lbl">Minh họa trực tiếp cặp tỷ giá hiện tại</div>
+            <div class="spectrum-track">
+              <div class="spec-dot" style="left:50%"></div>
+            </div>
+            <div class="spec-labels tabular">
+              <div class="spec-item"><span style="color:var(--emerald-text);font-weight:700">Bid (NH mua vào)</span><strong id="spec-bid">—</strong></div>
+              <div class="spec-item mid"><span style="color:var(--primary);font-weight:700">Mid (Tỷ giá gốc)</span><strong id="spec-mid">—</strong></div>
+              <div class="spec-item ask"><span style="color:var(--amber-text);font-weight:700">Ask (NH bán ra)</span><strong id="spec-ask">—</strong></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;line-height:1.6">
+            <div><strong style="color:var(--emerald-text)">• Bid:</strong> Mức giá ngân hàng hoặc quầy thu đổi trả cho bạn khi bạn bán ngoại tệ lấy VND.</div>
+            <div><strong style="color:var(--primary)">• Mid-market:</strong> Tỷ giá trung bình giữa mua và bán trên thị trường quốc tế, chưa gồm phí dịch vụ.</div>
+            <div><strong style="color:var(--amber-text)">• Ask &amp; Spread:</strong> Giá bạn phải trả khi mua ngoại tệ. Khoảng chênh giữa Ask và Bid là chi phí ẩn (Spread).</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ================================================================= -->
+      <!-- INTEGRATED COLLAPSIBLE MODULE: TÍNH TỶ GIÁ CHÉO (BID / ASK)       -->
+      <!-- ================================================================= -->
+      <details id="xr-accordion" class="xr-accordion">
+        <summary class="xr-summary">
+          <div class="xr-sum-left">
+            <span class="xr-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h11l-3-3"></path>
+                <path d="M20 17H9l3 3"></path>
+                <path d="M12 3v18" opacity="0.28"></path>
+              </svg>
+            </span>
+            <div>
+              <div class="xr-sum-title">Tính tỷ giá chéo (Bid / Ask)</div>
+              <div class="xr-sum-sub">Tách riêng tỷ giá Mua – Bán qua đồng tiền trung gian theo 3 quy ước yết giá</div>
+            </div>
+          </div>
+          <div class="xr-sum-right">
+            <span id="xr-preview-pill" class="xr-preview-pill tabular">—</span>
+            <svg class="acc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </summary>
+
+        <div class="xr-body">
+          <!-- Mode toggle & commercial presets -->
+          <div class="xr-toolbar">
+            <div class="seg-sm">
+              <button id="xr-mode-auto" type="button" class="seg-sm-btn active" onclick="setXrMode('auto')">Tự động theo cặp đang chọn</button>
+              <button id="xr-mode-custom" type="button" class="seg-sm-btn" onclick="setXrMode('custom')">Tùy chỉnh báo giá ngân hàng</button>
+            </div>
+            <div id="xr-presets" class="xr-presets hidden">
+              <button type="button" class="xr-preset-btn active" id="xr-pre-0" onclick="applyXrPreset(0)">GBP/USD · qua VND</button>
+              <button type="button" class="xr-preset-btn" id="xr-pre-1" onclick="applyXrPreset(1)">AUD/USD · qua GBP</button>
+              <button type="button" class="xr-preset-btn" id="xr-pre-2" onclick="applyXrPreset(2)">GBP/JPY · qua USD</button>
+            </div>
+          </div>
+
+          <!-- 3 Quoting Convention Tabs -->
+          <div class="xr-conv-tabs">
+            <button type="button" class="xr-conv-tab active" id="xr-conv-dd" onclick="setXrConv('dd')">
+              Hai cặp trực tiếp
+              <small id="xr-conv-dd-sub">A/C &amp; B/C</small>
+            </button>
+            <button type="button" class="xr-conv-tab" id="xr-conv-ii" onclick="setXrConv('ii')">
+              Hai cặp gián tiếp
+              <small id="xr-conv-ii-sub">C/A &amp; C/B</small>
+            </button>
+            <button type="button" class="xr-conv-tab" id="xr-conv-di" onclick="setXrConv('di')">
+              Trực tiếp &amp; Gián tiếp
+              <small id="xr-conv-di-sub">A/C &amp; C/B</small>
+            </button>
+          </div>
+
+          <!-- Typeset Visual Fraction Formula Banner -->
+          <div id="xr-formula-banner" class="xr-formula-banner"></div>
+
+          <!-- Custom Currency Code Inputs (shown only in custom mode) -->
+          <div id="xr-codes-row" class="xr-codes-row hidden">
+            <div class="xr-code-box">
+              <label for="xr-code-a">Đồng yết (A)</label>
+              <input id="xr-code-a" class="xr-code-inp mono" maxlength="3" value="GBP" oninput="onXrCodeInput()" />
+            </div>
+            <div class="xr-code-box">
+              <label for="xr-code-b">Đồng định (B)</label>
+              <input id="xr-code-b" class="xr-code-inp mono" maxlength="3" value="USD" oninput="onXrCodeInput()" />
+            </div>
+            <div class="xr-code-box">
+              <label for="xr-code-c">Trung gian (C)</label>
+              <input id="xr-code-c" class="xr-code-inp mono" maxlength="3" value="VND" oninput="onXrCodeInput()" />
+            </div>
+          </div>
+
+          <!-- 4 Clean Input Boxes -->
+          <div class="xr-inputs-grid">
+            <div class="xr-pair-card">
+              <div class="xr-pair-head">
+                <span style="display:inline-flex;align-items:center;gap:8px">
+                  <span id="xr-p1-flags" class="dual-flags"></span>
+                  <span id="xr-p1-title" class="tabular">Cặp 1</span>
+                </span>
+                <span class="tag tag-mid">Báo giá 1</span>
+              </div>
+              <div class="xr-pair-inputs">
+                <div class="xr-field">
+                  <label id="xr-l-b1" for="xr-b1">Mua (Bid)</label>
+                  <input id="xr-b1" class="tabular" type="number" step="any" min="0" oninput="onXrRateInput()" />
+                </div>
+                <div class="xr-field">
+                  <label id="xr-l-a1" for="xr-a1">Bán (Ask)</label>
+                  <input id="xr-a1" class="tabular" type="number" step="any" min="0" oninput="onXrRateInput()" />
+                </div>
+              </div>
+            </div>
+
+            <div class="xr-pair-card">
+              <div class="xr-pair-head">
+                <span style="display:inline-flex;align-items:center;gap:8px">
+                  <span id="xr-p2-flags" class="dual-flags"></span>
+                  <span id="xr-p2-title" class="tabular">Cặp 2</span>
+                </span>
+                <span class="tag tag-mid">Báo giá 2</span>
+              </div>
+              <div class="xr-pair-inputs">
+                <div class="xr-field">
+                  <label id="xr-l-b2" for="xr-b2">Mua (Bid)</label>
+                  <input id="xr-b2" class="tabular" type="number" step="any" min="0" oninput="onXrRateInput()" />
+                </div>
+                <div class="xr-field">
+                  <label id="xr-l-a2" for="xr-a2">Bán (Ask)</label>
+                  <input id="xr-a2" class="tabular" type="number" step="any" min="0" oninput="onXrRateInput()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="xr-warn" class="xr-warn hidden"></div>
+
+          <!-- Navy -> Cobalt Cross-Rate Result Banner -->
+          <div class="xr-result-hero">
+            <div class="xr-res-head">
+              <span style="display:inline-flex;align-items:center;gap:9px">
+                <span id="xr-res-flags" class="dual-flags"></span>
+                <span id="xr-res-pair">Kết quả tỷ giá chéo A/B</span>
+              </span>
+              <span id="xr-res-bridge" class="tag" style="background:rgba(255,255,255,0.16);color:#E0F2FE;border-color:rgba(255,255,255,0.28)">Qua đồng C</span>
+            </div>
+            <div class="xr-res-grid tabular">
+              <div class="xr-kpi">
+                <div class="xr-kpi-lbl">Tỷ giá Mua chéo (Bid)</div>
+                <div id="xr-out-bid" class="xr-kpi-val">—</div>
+                <div id="xr-out-bid-sub" class="xr-kpi-sub">Ngân hàng mua A trả B</div>
+              </div>
+              <div class="xr-kpi">
+                <div class="xr-kpi-lbl">Tỷ giá Bán chéo (Ask)</div>
+                <div id="xr-out-ask" class="xr-kpi-val">—</div>
+                <div id="xr-out-ask-sub" class="xr-kpi-sub">Ngân hàng bán A thu B</div>
+              </div>
+              <div class="xr-kpi">
+                <div class="xr-kpi-lbl">Chênh lệch (Spread)</div>
+                <div id="xr-out-spread" class="xr-kpi-val">—</div>
+                <div id="xr-out-spread-pct" class="xr-kpi-sub">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-step Substitution Breakdown -->
+          <div id="xr-steps" class="xr-steps tabular"></div>
+
+          <!-- Practical Two-Way Conversion Strip -->
+          <div class="xr-practical">
+            <div class="xr-prac-head">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:var(--text-main)">Áp dụng vào giao dịch thực tế</div>
+                <div style="font-size:11.5px;color:var(--text-muted)">Quy đổi 2 chiều qua đồng tiền trung gian với tỷ giá Bid / Ask vừa tính.</div>
+              </div>
+              <div class="xr-prac-amt-wrap">
+                <span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">Số tiền:</span>
+                <input id="xr-prac-amt" class="tabular" type="number" step="any" min="0" value="10000" oninput="renderCrossRateCalc()" />
+              </div>
+            </div>
+            <div class="xr-prac-grid tabular">
+              <div class="xr-prac-box">
+                <div id="xr-prac-l1" class="xr-prac-title">Bán A lấy B (dùng Bid)</div>
+                <div id="xr-prac-v1" class="xr-prac-val" style="color:var(--emerald-text)">—</div>
+                <div id="xr-prac-p1" class="xr-prac-path">—</div>
+              </div>
+              <div class="xr-prac-box">
+                <div id="xr-prac-l2" class="xr-prac-title">Bán B mua A (dùng Ask)</div>
+                <div id="xr-prac-v2" class="xr-prac-val" style="color:var(--cobalt)">—</div>
+                <div id="xr-prac-p2" class="xr-prac-path">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- MULTI-CURRENCY INSTANT GRID -->
+      <div class="card" style="margin-top:20px">
+        <div class="section-head" style="margin-bottom:4px">
+          <div>
+            <h2 id="multi-title" class="card-title">Bảng quy đổi nhanh đa tiền tệ</h2>
+            <p class="card-sub">Hiển thị cả 13 đồng tiền còn lại theo tỷ giá gốc. Bấm vào thẻ bất kỳ để chọn ngay.</p>
+          </div>
+        </div>
+        <div id="multi-grid" class="multi-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: NÊN CHỐT HAY CHỜ?                                          -->
+    <!-- ================================================================= -->
+    <section id="view-timing" class="hidden fade-in">
+      <!-- Pair Header Card -->
+      <div class="card pair-header-card">
+        <div class="pair-meta">
+          <span id="t-dual-flags" class="dual-flags"></span>
+          <span id="t-pair-title" class="pair-title tabular">VND → USD</span>
+          <span id="t-dir-badge" class="tag tag-mid">Đang mua ngoại tệ</span>
+          <span id="t-amt-badge" class="tag tag-indigo tabular">10.000 VND</span>
+          <span id="t-src-badge" class="tag tag-mid">Đang tải...</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="seg-sm">
+            <button id="tf-7" class="seg-sm-btn" onclick="setTimeframe(7)">7 ngày</button>
+            <button id="tf-14" class="seg-sm-btn" onclick="setTimeframe(14)">14 ngày</button>
+            <button id="tf-30" class="seg-sm-btn active" onclick="setTimeframe(30)">30 ngày</button>
+          </div>
+          <button class="btn-ghost" onclick="swapPair()">Đảo chiều</button>
+        </div>
+      </div>
+
+      <!-- Smart Signal Recommendation Card -->
+      <div id="signal-card" class="signal-card">
+        <div>
+          <span id="sig-pill" class="sig-pill">● ĐANG PHÂN TÍCH</span>
+          <h2 id="sig-title" class="sig-title">—</h2>
+          <p id="sig-desc" class="sig-desc">—</p>
+        </div>
+        <div class="gauge-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text-sub)">
+            <span>Vị trí trong kỳ</span>
+            <span id="gauge-pct" class="tabular">—</span>
+          </div>
+          <div class="gauge-track">
+            <div id="gauge-marker" class="gauge-marker" style="left:50%"></div>
+          </div>
+          <div class="gauge-ends tabular">
+            <span id="gauge-low">Thấp</span>
+            <span>● Hiện tại</span>
+            <span id="gauge-high">Cao</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Stat Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-lbl">Tỷ giá hiện tại (Spot)</div>
+          <div id="kpi-now" class="kpi-val tabular">—</div>
+          <div id="kpi-now-sub" class="kpi-delta" style="color:var(--text-muted)">Tham chiếu trực tiếp</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-lbl">Thấp nhất kỳ</div>
+          <div id="kpi-min" class="kpi-val tabular" style="color:var(--emerald-text)">—</div>
+          <div id="kpi-min-d" class="kpi-delta tabular">—</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-lbl">Cao nhất kỳ</div>
+          <div id="kpi-max" class="kpi-val tabular" style="color:var(--rose-text)">—</div>
+          <div id="kpi-max-d" class="kpi-delta tabular">—</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-lbl">Trung bình kỳ</div>
+          <div id="kpi-avg" class="kpi-val tabular">—</div>
+          <div id="kpi-avg-d" class="kpi-delta tabular">—</div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Area / Line Chart -->
+      <div class="card">
+        <div class="section-head" style="margin-bottom:8px">
+          <div>
+            <h3 id="chart-title" class="card-title">Biểu đồ tỷ giá giao ngay (Spot)</h3>
+            <p class="card-sub">Rê chuột hoặc chạm vào từng điểm để xem tỷ giá và chênh lệch so với hôm nay.</p>
+          </div>
+          <div class="legend-row" style="margin-top:0">
+            <span class="legend-item"><span class="legend-dot" style="background:#059669;border-radius:50%"></span>Thấp nhất</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#E11D48;border-radius:50%"></span>Cao nhất</span>
+            <span class="legend-item"><span style="width:16px;border-top:2px dashed #64748B;display:inline-block"></span>Trung bình</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="spot-svg" viewBox="0 0 760 275" style="width:100%;height:auto;display:block;overflow:visible"></svg>
+          <div id="spot-tip" class="spot-tip hidden tabular"></div>
+        </div>
+      </div>
+
+      <!-- Spot vs Forward Side-by-Side Comparison -->
+      <div class="two-col">
+        <div class="card">
+          <span class="tag tag-mid" style="margin-bottom:10px;display:inline-block">Spot Rate • Giao ngay (T+0 đến T+2)</span>
+          <h3 class="card-title" style="font-size:16px;margin-bottom:6px">Tỷ giá giao ngay (Spot Rate)</h3>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-sub)">
+            Tỷ giá áp dụng khi bạn đổi tiền và thanh toán ngay hôm nay (hoặc trong 2 ngày làm việc). Phù hợp cho du lịch, mua sắm trực tuyến và chi tiêu cá nhân nhỏ, linh hoạt nhưng chịu trực tiếp biến động từng ngày của thị trường.
+          </p>
+        </div>
+        <div class="card" style="border-color:var(--indigo-border)">
+          <span class="tag tag-indigo" style="margin-bottom:10px;display:inline-block">Forward Rate • Kỳ hạn 30 / 60 / 90 ngày</span>
+          <h3 class="card-title" style="font-size:16px;margin-bottom:6px">Tỷ giá kỳ hạn (Forward Rate)</h3>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-sub)">
+            Cho phép doanh nghiệp hoặc cá nhân khóa cứng mức tỷ giá ngay hôm nay cho một khoản thanh toán trong tương lai. Giúp cố định ngân sách, bảo vệ biên lợi nhuận khi nhập hàng hoặc đóng học phí nước ngoài.
+          </p>
+        </div>
+      </div>
+
+      <!-- Forward Rate Lock Simulator -->
+      <div class="card" style="margin-top:18px;border-color:var(--indigo-border)">
+        <div class="section-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:4px">
+              <span id="fwd-dual-flags" class="dual-flags"></span>
+              <h3 class="card-title" style="margin:0">Mô phỏng khóa tỷ giá kỳ hạn</h3>
+            </div>
+            <p class="card-sub">Dùng đúng số tiền từ tab Tỷ giá (<strong id="fwd-amt-ref" class="tabular">10.000 VND</strong>). <a href="#" onclick="switchTab('convert');return false;" style="color:var(--primary);text-decoration:none;font-weight:700">Chỉnh số tiền →</a></p>
+          </div>
+          <div class="seg-sm">
+            <button id="term-30" class="seg-sm-btn active" onclick="setFwdTerm(30)">30 ngày</button>
+            <button id="term-60" class="seg-sm-btn" onclick="setFwdTerm(60)">60 ngày</button>
+            <button id="term-90" class="seg-sm-btn" onclick="setFwdTerm(90)">90 ngày</button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:8px">
+          <div>
+            <div class="fee-top">
+              <span style="color:var(--text-sub)">Giả định Spot thay đổi khi đáo hạn</span>
+              <span id="lbl-shock" class="fee-val tabular" style="color:var(--rose-text)">+3,0%</span>
+            </div>
+            <input id="inp-shock" class="fx-range" type="range" min="-5" max="5" step="0.5" value="3" oninput="renderForward()" />
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+              <button class="q-chip" onclick="setShock(-3)">-3%</button>
+              <button class="q-chip" onclick="setShock(0)">0%</button>
+              <button class="q-chip" onclick="setShock(2)">+2%</button>
+              <button class="q-chip" onclick="setShock(3)">+3%</button>
+              <button class="q-chip" onclick="setShock(5)">+5%</button>
+            </div>
+          </div>
+          <div>
+            <div class="fee-top">
+              <span style="color:var(--text-sub)">Chênh lệch lãi suất năm (hàm ý điểm kỳ hạn)</span>
+              <span id="lbl-ir-diff" class="fee-val tabular" style="color:var(--indigo-text)">+0,25%/năm</span>
+            </div>
+            <input id="inp-ir-diff" class="fx-range" type="range" min="-4" max="5" step="0.05" value="0.25" oninput="renderForward()" />
+            <div style="font-size:11px;color:var(--text-muted);margin-top:5px">Tự động ước tính điểm cộng/trừ kỳ hạn theo chênh lệch lãi suất tham chiếu giữa 2 đồng tiền.</div>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="kpi-tile" style="box-shadow:none;background:var(--bg-subtle)">
+            <div class="kpi-lbl">Spot hiện tại</div>
+            <div id="fwd-spot" class="kpi-val tabular" style="font-size:16.5px">—</div>
+          </div>
+          <div class="kpi-tile" style="box-shadow:none;background:var(--indigo-bg);border-color:var(--indigo-border)">
+            <div class="kpi-lbl" style="color:var(--indigo-text)">Forward khóa giá</div>
+            <div id="fwd-rate" class="kpi-val tabular" style="font-size:16.5px;color:var(--indigo-text)">—</div>
+          </div>
+          <div class="kpi-tile" style="box-shadow:none;background:var(--bg-subtle)">
+            <div class="kpi-lbl">Spot giả định khi đáo hạn</div>
+            <div id="fwd-future" class="kpi-val tabular" style="font-size:16.5px">—</div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:12px">
+          <div class="kpi-tile" style="box-shadow:none;background:var(--indigo-bg);border-color:var(--indigo-border)">
+            <div class="kpi-lbl" style="color:var(--indigo-text)">Khóa Forward hôm nay</div>
+            <div id="fwd-out-lock" class="kpi-val tabular" style="font-size:20px;color:var(--indigo-text)">—</div>
+            <div id="fwd-out-lock-sub" style="font-size:11.5px;color:var(--indigo-text);margin-top:2px" class="tabular">—</div>
+          </div>
+          <div class="kpi-tile" style="box-shadow:none;background:var(--bg-subtle)">
+            <div class="kpi-lbl">Chờ thanh toán theo Spot giả định</div>
+            <div id="fwd-out-spot" class="kpi-val tabular" style="font-size:20px">—</div>
+            <div id="fwd-out-spot-sub" style="font-size:11.5px;color:var(--text-muted);margin-top:2px" class="tabular">—</div>
+          </div>
+        </div>
+
+        <div id="fwd-conclusion" class="fwd-note"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 FXAssist · Công cụ so sánh chi phí đổi tiền &amp; tỷ giá tham khảo. Tỷ giá và phí giao dịch thực tế tùy thuộc biểu phí từng ngân hàng.
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT
+       ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'fxassist_theme_v2';
+
+    const CURRENCIES = {
+      VND: { name: 'Việt Nam đồng', symbol: '₫', ir: 4.5 },
+      USD: { name: 'Đô la Mỹ', symbol: '$', ir: 4.25 },
+      EUR: { name: 'Euro', symbol: '€', ir: 3.1 },
+      JPY: { name: 'Yên Nhật', symbol: '¥', ir: 0.5 },
+      GBP: { name: 'Bảng Anh', symbol: '£', ir: 4.5 },
+      KRW: { name: 'Won Hàn Quốc', symbol: '₩', ir: 3.0 },
+      THB: { name: 'Baht Thái Lan', symbol: '฿', ir: 2.25 },
+      SGD: { name: 'Đô la Singapore', symbol: 'S$', ir: 3.0 },
+      AUD: { name: 'Đô la Úc', symbol: 'A$', ir: 4.1 },
+      CAD: { name: 'Đô la Canada', symbol: 'C$', ir: 3.5 },
+      CHF: { name: 'Franc Thụy Sĩ', symbol: 'Fr', ir: 0.75 },
+      CNY: { name: 'Nhân dân tệ', symbol: '¥', ir: 2.1 },
+      HKD: { name: 'Đô la Hồng Kông', symbol: 'HK$', ir: 4.0 },
+      TWD: { name: 'Đài tệ', symbol: 'NT$', ir: 2.0 },
+    };
+
+    const FALLBACK_RATES_USD = {
+      USD: 1,
+      VND: 25450,
+      EUR: 0.922,
+      JPY: 151.8,
+      GBP: 0.788,
+      KRW: 1388,
+      THB: 34.4,
+      SGD: 1.335,
+      AUD: 1.525,
+      CAD: 1.392,
+      CHF: 0.878,
+      CNY: 7.22,
+      HKD: 7.77,
+      TWD: 32.15,
+    };
+
+    const PRESETS = [
+      { label: '10.000 VND → USD', from: 'VND', to: 'USD', amt: 10000 },
+      { label: '10.000 VND → JPY', from: 'VND', to: 'JPY', amt: 10000 },
+      { label: '10.000 VND → EUR', from: 'VND', to: 'EUR', amt: 10000 },
+      { label: '10.000 VND → KRW', from: 'VND', to: 'KRW', amt: 10000 },
+      { label: '10.000 VND → THB', from: 'VND', to: 'THB', amt: 10000 },
+      { label: '1.000.000 VND → USD', from: 'VND', to: 'USD', amt: 1000000 },
+      { label: '100 USD → VND', from: 'USD', to: 'VND', amt: 100 },
+    ];
+
+    const DEFAULT_FEES = {
+      transfer: { spread: 0.8, fee: 0.0, label: 'Chuyển khoản ngân hàng', short: 'Chuyển khoản' },
+      card:     { spread: 1.0, fee: 2.5, label: 'Thẻ tín dụng / ghi nợ', short: 'Thẻ tín dụng' },
+      cash:     { spread: 1.5, fee: 0.2, label: 'Mua / bán tiền mặt', short: 'Tiền mặt' },
+    };
+
+    const state = {
+      activeTab: 'convert',
+      from: 'VND',
+      to: 'USD',
+      amount: 10000,
+      method: 'transfer',
+      chartMode: 'fee',
+      fees: {
+        transfer: { spread: 0.8, fee: 0.0 },
+        card:     { spread: 1.0, fee: 2.5 },
+        cash:     { spread: 1.5, fee: 0.2 },
+      },
+      ratesUSD: { ...FALLBACK_RATES_USD },
+      isLive: false,
+      lastTime: '',
+      historyCache: new Map(),
+      timeframe: 30,
+      series: [],
+      historyIsReal: false,
+      fwdTerm: 30,
+      irDiff: 0.25,
+      shock: 3.0,
+      openPicker: null,
+      kbIndex: -1,
+      xrMode: 'auto',
+      xrConv: 'dd',
+      xrPresetIdx: 0,
+      xrA: 'VND',
+      xrB: 'USD',
+      xrC: 'EUR',
+      xrB1: 0,
+      xrA1: 0,
+      xrB2: 0,
+      xrA2: 0,
+      xrAmt: 10000,
+    };
+
+    const XR_PRESETS = [
+      { label: 'GBP/USD · qua VND', conv: 'dd', A: 'GBP', B: 'USD', C: 'VND', b1: 34120, a1: 34165, b2: 21210, a2: 21240, amt: 10000 },
+      { label: 'AUD/USD · qua GBP', conv: 'ii', A: 'AUD', B: 'USD', C: 'GBP', b1: 1.5150, a1: 1.5187, b2: 1.6195, a2: 1.6210, amt: 10000 },
+      { label: 'GBP/JPY · qua USD', conv: 'di', A: 'GBP', B: 'JPY', C: 'USD', b1: 1.5245, a1: 1.5275, b2: 91.65, a2: 92.95, amt: 10000 },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const FLAG_ART = {
+      VND: `<rect width="36" height="36" fill="#DA251D"/><polygon fill="#FFFF00" points="18,7.8 20.3,14.8 27.7,14.8 21.7,19.2 24,26.3 18,21.9 12,26.3 14.3,19.2 8.3,14.8 15.7,14.8"/>`,
+      USD: (() => {
+        let s = '';
+        for (let i = 0; i < 13; i++) {
+          s += `<rect y="${(i * 36 / 13).toFixed(2)}" width="36" height="${(36 / 13 + 0.15).toFixed(2)}" fill="${i % 2 === 0 ? '#B22234' : '#FFFFFF'}"/>`;
+        }
+        s += `<rect width="17" height="${(7 * 36 / 13).toFixed(2)}" fill="#3C3B6E"/>`;
+        const rows = [3.2, 7.6, 12, 16.4];
+        rows.forEach((y, ri) => {
+          const cols = ri % 2 === 0 ? [2.8, 6.6, 10.4, 14.2] : [4.7, 8.5, 12.3];
+          cols.forEach((x) => { s += `<circle cx="${x}" cy="${y}" r="1.05" fill="#FFFFFF"/>`; });
+        });
+        return s;
+      })(),
+      EUR: (() => {
+        let s = `<rect width="36" height="36" fill="#003399"/>`;
+        for (let i = 0; i < 12; i++) {
+          const a = (i * 30 - 90) * Math.PI / 180;
+          const cx = 18 + Math.cos(a) * 10.5;
+          const cy = 18 + Math.sin(a) * 10.5;
+          s += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1.65" fill="#FFCC00"/>`;
+        }
+        return s;
+      })(),
+      JPY: `<rect width="36" height="36" fill="#FFFFFF"/><circle cx="18" cy="18" r="9" fill="#BC002D"/>`,
+      GBP: `<rect width="36" height="36" fill="#012169"/><path d="M0,0 L36,36 M36,0 L0,36" stroke="#FFFFFF" stroke-width="6.5"/><path d="M0,0 L36,36 M36,0 L0,36" stroke="#C8102E" stroke-width="3"/><path d="M18,0 V36 M0,18 H36" stroke="#FFFFFF" stroke-width="9"/><path d="M18,0 V36 M0,18 H36" stroke="#C8102E" stroke-width="5.2"/>`,
+      KRW: `<rect width="36" height="36" fill="#FFFFFF"/>
+        <path d="M18,10.5 A7.5,7.5 0 0,1 18,25.5 A3.75,3.75 0 0,1 18,18 A3.75,3.75 0 0,0 18,10.5Z" fill="#CD2E3A"/>
+        <path d="M18,25.5 A7.5,7.5 0 0,1 18,10.5 A3.75,3.75 0 0,1 18,18 A3.75,3.75 0 0,0 18,25.5Z" fill="#0047A0"/>
+        <g stroke="#111827" stroke-width="1.35" stroke-linecap="square">
+          <g transform="translate(8,9) rotate(-42)"><line x1="-3.2" y1="-2" x2="3.2" y2="-2"/><line x1="-3.2" y1="0" x2="3.2" y2="0"/><line x1="-3.2" y1="2" x2="3.2" y2="2"/></g>
+          <g transform="translate(28,9) rotate(42)"><line x1="-3.2" y1="-2" x2="-0.5" y2="-2"/><line x1="0.5" y1="-2" x2="3.2" y2="-2"/><line x1="-3.2" y1="0" x2="3.2" y2="0"/><line x1="-3.2" y1="2" x2="-0.5" y2="2"/><line x1="0.5" y1="2" x2="3.2" y2="2"/></g>
+          <g transform="translate(8,27) rotate(42)"><line x1="-3.2" y1="-2" x2="3.2" y2="-2"/><line x1="-3.2" y1="0" x2="-0.5" y2="0"/><line x1="0.5" y1="0" x2="3.2" y2="0"/><line x1="-3.2" y1="2" x2="3.2" y2="2"/></g>
+          <g transform="translate(28,27) rotate(-42)"><line x1="-3.2" y1="-2" x2="-0.5" y2="-2"/><line x1="0.5" y1="-2" x2="3.2" y2="-2"/><line x1="-3.2" y1="0" x2="-0.5" y2="0"/><line x1="0.5" y1="0" x2="3.2" y2="0"/><line x1="-3.2" y1="2" x2="-0.5" y2="2"/><line x1="0.5" y1="2" x2="3.2" y2="2"/></g>
+        </g>`,
+      THB: `<rect width="36" height="6" fill="#A51931"/><rect y="6" width="36" height="6" fill="#FFFFFF"/><rect y="12" width="36" height="12" fill="#2D2A4A"/><rect y="24" width="36" height="6" fill="#FFFFFF"/><rect y="30" width="36" height="6" fill="#A51931"/>`,
+      SGD: `<rect width="36" height="18" fill="#EF3340"/><rect y="18" width="36" height="18" fill="#FFFFFF"/><circle cx="11.5" cy="9.5" r="5" fill="#FFFFFF"/><circle cx="13.5" cy="9.5" r="4.4" fill="#EF3340"/><circle cx="15" cy="6.8" r="1.15" fill="#FFFFFF"/><circle cx="17.8" cy="8.6" r="1.15" fill="#FFFFFF"/><circle cx="16.8" cy="11.8" r="1.15" fill="#FFFFFF"/><circle cx="13.3" cy="11.8" r="1.15" fill="#FFFFFF"/><circle cx="12.3" cy="8.6" r="1.15" fill="#FFFFFF"/>`,
+      AUD: `<rect width="36" height="36" fill="#00008B"/>
+        <g clip-path="inset(0 18 18 0)">
+          <path d="M0,0 L18,18 M18,0 L0,18" stroke="#FFFFFF" stroke-width="3.6"/>
+          <path d="M0,0 L18,18 M18,0 L0,18" stroke="#C8102E" stroke-width="1.6"/>
+          <path d="M9,0 V18 M0,9 H18" stroke="#FFFFFF" stroke-width="5"/>
+          <path d="M9,0 V18 M0,9 H18" stroke="#C8102E" stroke-width="2.8"/>
+        </g>
+        <polygon fill="#FFFFFF" points="9,21.5 10.2,24.4 13.4,24.6 11,26.6 11.7,29.7 9,28 6.3,29.7 7,26.6 4.6,24.6 7.8,24.4"/>
+        <circle cx="27" cy="9.5" r="1.6" fill="#FFFFFF"/>
+        <circle cx="23" cy="16" r="1.5" fill="#FFFFFF"/>
+        <circle cx="30.5" cy="14.8" r="1.4" fill="#FFFFFF"/>
+        <circle cx="27.2" cy="25.5" r="1.75" fill="#FFFFFF"/>
+        <circle cx="29.4" cy="19.6" r="1.0" fill="#FFFFFF"/>`,
+      CAD: `<rect width="36" height="36" fill="#FFFFFF"/><rect width="9" height="36" fill="#D80621"/><rect x="27" width="9" height="36" fill="#D80621"/><path fill="#D80621" d="M18,8.5 L19.8,13.4 L22.2,12.2 L21.4,16 L24.8,15.2 L23.9,17.2 L25.6,18.2 L22.2,20.8 L22.8,22.4 L18.7,21.8 L18.7,27.5 L17.3,27.5 L17.3,21.8 L13.2,22.4 L13.8,20.8 L10.4,18.2 L12.1,17.2 L11.2,15.2 L14.6,16 L13.8,12.2 L16.2,13.4 Z"/>`,
+      CHF: `<rect width="36" height="36" fill="#D52B1E"/><rect x="14.5" y="7.5" width="7" height="21" fill="#FFFFFF"/><rect x="7.5" y="14.5" width="21" height="7" fill="#FFFFFF"/>`,
+      CNY: `<rect width="36" height="36" fill="#DE2910"/><polygon fill="#FFDE00" points="10.2,6.6 11.7,11.1 16.4,11.1 12.6,13.8 14.1,18.3 10.2,15.5 6.3,18.3 7.8,13.8 4,11.1 8.7,11.1"/><circle cx="19.5" cy="7.2" r="1.6" fill="#FFDE00"/><circle cx="22.4" cy="11.2" r="1.6" fill="#FFDE00"/><circle cx="22.2" cy="16.2" r="1.6" fill="#FFDE00"/><circle cx="19.1" cy="19.8" r="1.6" fill="#FFDE00"/>`,
+      HKD: `<rect width="36" height="36" fill="#DE2910"/>
+        <g transform="translate(18,18)" fill="#FFFFFF">
+          <path d="M0,-1 C-4,-6 -2,-11 2,-10 C4,-9 4,-4 0,-1Z" transform="rotate(0)"/>
+          <path d="M0,-1 C-4,-6 -2,-11 2,-10 C4,-9 4,-4 0,-1Z" transform="rotate(72)"/>
+          <path d="M0,-1 C-4,-6 -2,-11 2,-10 C4,-9 4,-4 0,-1Z" transform="rotate(144)"/>
+          <path d="M0,-1 C-4,-6 -2,-11 2,-10 C4,-9 4,-4 0,-1Z" transform="rotate(216)"/>
+          <path d="M0,-1 C-4,-6 -2,-11 2,-10 C4,-9 4,-4 0,-1Z" transform="rotate(288)"/>
+        </g>`,
+      TWD: `<rect width="36" height="36" fill="#FE0000"/><rect width="19" height="19" fill="#000095"/>
+        <polygon fill="#FFFFFF" points="9.5,3 10.6,6.1 13.7,4.2 12.6,7.3 15.8,7.3 13.2,9.2 15.8,11.2 12.6,11.2 13.7,14.3 10.6,12.4 9.5,15.5 8.4,12.4 5.3,14.3 6.4,11.2 3.2,11.2 5.8,9.2 3.2,7.3 6.4,7.3 5.3,4.2 8.4,6.1"/>
+        <circle cx="9.5" cy="9.25" r="3.1" fill="#000095"/><circle cx="9.5" cy="9.25" r="2.35" fill="#FFFFFF"/>`,
+    };
+
+    function getFlagSVG(code, size = 24) {
+      const art = FLAG_ART[code] || FLAG_ART.USD;
+      return `<span class="flag-circle" style="width:${size}px;height:${size}px" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">${art}</svg></span>`;
+    }
+
+    // =====================================================================
+    // THEME & TOAST
+    // =====================================================================
+    function loadTheme() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+      syncThemeIcons();
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEY, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+      syncThemeIcons();
+      renderBarSVG(lastMethodList);
+      if (state.activeTab === 'timing') renderSpotChart();
+    }
+    function syncThemeIcons() {
+      const dark = document.documentElement.classList.contains('dark');
+      $('icon-moon').classList.toggle('hidden', dark);
+      $('icon-sun').classList.toggle('hidden', !dark);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // =====================================================================
+    // SMART PARSING & FORMATTING (VIETNAMESE LOCALE)
+    // =====================================================================
+    function parseSmartNumber(str) {
+      if (!str) return 0;
+      let s = String(str).trim().replace(/\s+/g, '');
+      if (s.includes('.') && s.includes(',')) {
+        s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+      } else if (s.includes(',')) {
+        const parts = s.split(',');
+        s = (parts.length === 2 && parts[1].length <= 2) ? s.replace(',', '.') : s.replace(/,/g, '');
+      } else if (s.includes('.')) {
+        const parts = s.split('.');
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) s = s.replace(/\./g, '');
+      }
+      s = s.replace(/[^\d.]/g, '');
+      const n = parseFloat(s);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function formatSmartAmount(val, ccy) {
+      if (!Number.isFinite(val) || val === 0) return '0';
+      const abs = Math.abs(val);
+      const isLargeUnit = (ccy === 'VND' || ccy === 'JPY' || ccy === 'KRW');
+      if (isLargeUnit) {
+        if (abs >= 100) return Math.round(val).toLocaleString('vi-VN');
+        if (abs >= 1) return val.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+        return val.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      }
+      if (abs >= 100) return val.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (abs >= 1) return val.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+      if (abs >= 0.01) return val.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 5 });
+      return val.toLocaleString('vi-VN', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+    }
+
+    function formatVND(val) {
+      if (!Number.isFinite(val) || val === 0) return '0 VND';
+      const abs = Math.abs(val);
+      if (abs < 10) return val.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' VND';
+      return Math.round(val).toLocaleString('vi-VN') + ' VND';
+    }
+
+    function formatRate(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      if (val < 0.001) return val.toLocaleString('vi-VN', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+      if (val < 1) return val.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 5 });
+      if (val < 100) return val.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+      return val.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+    }
+
+    // =====================================================================
+    // LIVE REAL-TIME EXCHANGE RATES ENGINE
+    // =====================================================================
+    async function fetchWithTimeout(url, ms = 5000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setStatus(mode, text, tip) {
+      const pill = $('status-pill');
+      pill.className = 'status-pill ' + mode;
+      $('status-text').textContent = text;
+      pill.title = tip || text;
+    }
+
+    async function fetchLiveRates(manual = false) {
+      $('refresh-icon').classList.add('spin');
+      setStatus('loading', 'Đang cập nhật...', 'Đang lấy tỷ giá trực tiếp');
+
+      let ok = false;
+      try {
+        const data = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 5000);
+        if (data && data.rates && data.rates.VND) {
+          Object.keys(CURRENCIES).forEach((c) => {
+            if (typeof data.rates[c] === 'number' && data.rates[c] > 0) state.ratesUSD[c] = data.rates[c];
+          });
+          ok = true;
+        }
+      } catch (e) {}
+
+      if (!ok) {
+        try {
+          const data = await fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', 5000);
+          if (data && data.usd && data.usd.vnd) {
+            Object.keys(CURRENCIES).forEach((c) => {
+              const v = data.usd[c.toLowerCase()];
+              if (typeof v === 'number' && v > 0) state.ratesUSD[c] = v;
+            });
+            ok = true;
+          }
+        } catch (e) {}
+      }
+
+      if (ok) {
+        state.isLive = true;
+        state.lastTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false });
+        setStatus('live', `Trực tiếp · ${state.lastTime}`, 'Tỷ giá cập nhật trực tiếp từ API thị trường');
+        if (manual) showToast('Đã cập nhật tỷ giá trực tiếp mới nhất');
+      } else {
+        state.isLive = false;
+        setStatus('offline', 'Tạm lưu ngoại tuyến', 'Không thể kết nối API, đang dùng tỷ giá tham khảo dự phòng');
+        if (manual) showToast('Chưa có kết nối mạng, đang dùng tỷ giá tạm lưu');
+      }
+
+      $('refresh-icon').classList.remove('spin');
+      renderAll();
+      if (state.activeTab === 'timing') loadHistoricalSeries();
+    }
+
+    function getMidRate(from, to) {
+      if (from === to) return 1;
+      return (state.ratesUSD[to] || 1) / (state.ratesUSD[from] || 1);
+    }
+
+    function getToVNDRate(ccy) {
+      if (ccy === 'VND') return 1;
+      return (state.ratesUSD.VND || 25450) / (state.ratesUSD[ccy] || 1);
+    }
+
+    // =====================================================================
+    // CUSTOM SEARCHABLE CURRENCY PICKER (WITH INLINE SVG FLAGS)
+    // =====================================================================
+    function renderPickerTrigger(side) {
+      const code = side === 'from' ? state.from : state.to;
+      const info = CURRENCIES[code];
+      $('trigger-' + side).innerHTML = `
+        <span class="picker-left">
+          ${getFlagSVG(code, 26)}
+          <span style="min-width:0">
+            <div class="picker-code">${code}</div>
+            <div class="picker-name">${esc(info.name)}</div>
+          </span>
+        </span>
+        <svg class="picker-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      `;
+    }
+
+    function togglePicker(side, ev) {
+      ev.stopPropagation();
+      if (state.openPicker === side) {
+        closeAllPickers();
+        return;
+      }
+      closeAllPickers();
+      state.openPicker = side;
+      state.kbIndex = -1;
+      const pop = $('popover-' + side);
+      const trig = $('trigger-' + side);
+      trig.setAttribute('aria-expanded', 'true');
+      pop.classList.remove('hidden');
+      pop.innerHTML = `
+        <div class="popover-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--text-muted);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-${side}" class="popover-search" type="text" placeholder="Tìm mã hoặc tên tiền..." autocomplete="off" />
+        </div>
+        <div id="list-${side}" class="popover-list"></div>
+      `;
+      const input = $('search-' + side);
+      input.addEventListener('input', () => { state.kbIndex = -1; renderPickerOptions(side, input.value); });
+      input.addEventListener('keydown', (e) => handlePickerKey(e, side));
+      renderPickerOptions(side, '');
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function renderPickerOptions(side, query) {
+      const q = (query || '').trim().toLowerCase();
+      const selected = side === 'from' ? state.from : state.to;
+      const entries = Object.entries(CURRENCIES).filter(([code, info]) =>
+        !q || code.toLowerCase().includes(q) || info.name.toLowerCase().includes(q)
+      );
+      const listEl = $('list-' + side);
+      if (!entries.length) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;font-size:12.5px;color:var(--text-muted)">Không tìm thấy đồng tiền phù hợp</div>`;
+        return;
+      }
+      listEl.innerHTML = entries.map(([code, info], idx) => {
+        const rateTxt = code === 'VND'
+          ? `1 USD ≈ ${formatRate(state.ratesUSD.VND)} ₫`
+          : `1 ${code} ≈ ${formatRate(getToVNDRate(code))} ₫`;
+        return `
+          <button type="button" class="popover-opt ${code === selected ? 'selected' : ''} ${idx === state.kbIndex ? 'kb-active' : ''}" data-code="${code}" role="option" aria-selected="${code === selected}" onclick="selectCurrency('${side}','${code}')">
+            <span class="opt-left">
+              ${getFlagSVG(code, 26)}
+              <span style="min-width:0">
+                <div class="opt-code">${code} <span style="font-weight:600;color:var(--text-muted)">${esc(info.symbol)}</span></div>
+                <div class="opt-name">${esc(info.name)}</div>
+              </span>
+            </span>
+            <span class="opt-rate tabular">${esc(rateTxt)}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function handlePickerKey(e, side) {
+      const opts = Array.from($('list-' + side).querySelectorAll('.popover-opt'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        state.kbIndex = Math.min(opts.length - 1, state.kbIndex + 1);
+        opts.forEach((o, i) => o.classList.toggle('kb-active', i === state.kbIndex));
+        if (opts[state.kbIndex]) opts[state.kbIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        state.kbIndex = Math.max(0, state.kbIndex - 1);
+        opts.forEach((o, i) => o.classList.toggle('kb-active', i === state.kbIndex));
+        if (opts[state.kbIndex]) opts[state.kbIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && state.kbIndex >= 0 && opts[state.kbIndex]) {
+        e.preventDefault();
+        selectCurrency(side, opts[state.kbIndex].dataset.code);
+      } else if (e.key === 'Escape') {
+        closeAllPickers();
+      }
+    }
+
+    function selectCurrency(side, code) {
+      if (side === 'from') {
+        if (code === state.to) state.to = state.from;
+        state.from = code;
+      } else {
+        if (code === state.from) state.from = state.to;
+        state.to = code;
+      }
+      closeAllPickers();
+      syncDefaultIrDiff();
+      renderAll();
+      if (state.activeTab === 'timing') loadHistoricalSeries();
+    }
+
+    function closeAllPickers() {
+      ['from', 'to'].forEach((s) => {
+        $('popover-' + s).classList.add('hidden');
+        $('trigger-' + s).setAttribute('aria-expanded', 'false');
+      });
+      state.openPicker = null;
+      state.kbIndex = -1;
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!state.openPicker) return;
+      if (!e.target.closest('.picker-anchor')) closeAllPickers();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.openPicker) closeAllPickers();
+    });
+
+    // =====================================================================
+    // CALCULATIONS FOR 3 METHODS
+    // =====================================================================
+    let lastMethodList = [];
+    function calcMethod(method, from, to, amount) {
+      const midRate = getMidRate(from, to);
+      const fromVND = getToVNDRate(from);
+      const cfg = state.fees[method];
+      const spreadPct = cfg.spread;
+      const feePct = cfg.fee;
+      const totalPct = spreadPct + feePct;
+
+      const spreadLossFrom = amount * (spreadPct / 100);
+      const feeLossFrom = amount * (feePct / 100);
+      const totalLossFrom = spreadLossFrom + feeLossFrom;
+
+      const midOut = amount * midRate;
+      const finalOut = Math.max(0, amount - totalLossFrom) * midRate;
+      const effRate = midRate * (1 - spreadPct / 100);
+
+      let humanRateText = '';
+      if (from === 'VND' && to !== 'VND') {
+        humanRateText = `1 ${to} = ${formatRate(effRate > 0 ? 1 / effRate : 0)} VND`;
+      } else {
+        humanRateText = `1 ${from} = ${formatRate(effRate)} ${to}`;
+      }
+
+      return {
+        method,
+        label: DEFAULT_FEES[method].label,
+        short: DEFAULT_FEES[method].short,
+        midRate, effRate, humanRateText,
+        midOut, finalOut,
+        baseVND: amount * fromVND,
+        spreadVND: spreadLossFrom * fromVND,
+        feeVND: feeLossFrom * fromVND,
+        totalCostVND: totalLossFrom * fromVND,
+        spreadPct, feePct, totalPct,
+      };
+    }
+
+    // =====================================================================
+    // TAB 1 RENDERING
+    // =====================================================================
+    function renderPresets() {
+      $('presets-bar').innerHTML = `<span class="presets-label">Ví dụ nhanh</span>` + PRESETS.map((p, i) => {
+        const active = p.from === state.from && p.to === state.to && p.amt === state.amount;
+        return `<button type="button" class="preset-chip ${active ? 'active' : ''}" onclick="applyPreset(${i})">
+          ${getFlagSVG(p.from, 16)}<span>${esc(p.label)}</span>${getFlagSVG(p.to, 16)}
+        </button>`;
+      }).join('');
+    }
+
+    function applyPreset(i) {
+      const p = PRESETS[i];
+      if (!p) return;
+      state.from = p.from;
+      state.to = p.to;
+      state.amount = p.amt;
+      $('amount-input').value = p.amt.toLocaleString('vi-VN');
+      syncDefaultIrDiff();
+      renderAll();
+      showToast(`Đã chọn ${p.label}`);
+      if (state.activeTab === 'timing') loadHistoricalSeries();
+    }
+
+    function renderQuickAmounts() {
+      const isLarge = state.from === 'VND' || state.from === 'KRW' || state.from === 'JPY';
+      const list = isLarge ? [10000, 100000, 1000000, 10000000] : [10, 100, 500, 1000];
+      $('quick-amt-row').innerHTML = list.map((n) =>
+        `<button type="button" class="q-chip tabular" onclick="setQuickAmt(${n})">${n.toLocaleString('vi-VN')}</button>`
+      ).join('');
+    }
+
+    function setQuickAmt(n) {
+      state.amount = n;
+      $('amount-input').value = n.toLocaleString('vi-VN');
+      renderAll();
+    }
+
+    function onAmountInput(el) {
+      state.amount = parseSmartNumber(el.value);
+      renderAll();
+    }
+    function onAmountBlur(el) {
+      el.value = state.amount > 0 ? state.amount.toLocaleString('vi-VN', { maximumFractionDigits: 4 }) : '0';
+    }
+
+    function swapPair() {
+      $('swap-btn').classList.toggle('rotated');
+      const tmp = state.from;
+      state.from = state.to;
+      state.to = tmp;
+      syncDefaultIrDiff();
+      renderAll();
+      if (state.activeTab === 'timing') loadHistoricalSeries();
+    }
+
+    function setMethod(m) {
+      state.method = m;
+      ['transfer', 'card', 'cash'].forEach((k) => $('mbtn-' + k).classList.toggle('active', k === m));
+      renderConvert();
+    }
+
+    function setChartMode(mode) {
+      state.chartMode = mode;
+      $('cm-fee').classList.toggle('active', mode === 'fee');
+      $('cm-total').classList.toggle('active', mode === 'total');
+      $('leg-base').classList.toggle('hidden', mode === 'fee');
+      renderBarSVG(lastMethodList);
+    }
+
+    function onFeeChange() {
+      state.fees.transfer.spread = parseFloat($('inp-tr-sp').value) || 0;
+      state.fees.transfer.fee = parseFloat($('inp-tr-fe').value) || 0;
+      state.fees.card.spread = parseFloat($('inp-ca-sp').value) || 0;
+      state.fees.card.fee = parseFloat($('inp-ca-fe').value) || 0;
+      state.fees.cash.spread = parseFloat($('inp-cs-sp').value) || 0;
+      state.fees.cash.fee = parseFloat($('inp-cs-fe').value) || 0;
+      syncFeeLabels();
+      renderConvert();
+    }
+
+    function syncFeeLabels() {
+      const f = (n) => n.toFixed(1).replace('.', ',') + '%';
+      $('inp-tr-sp').value = state.fees.transfer.spread;
+      $('lbl-tr-sp').textContent = f(state.fees.transfer.spread);
+      $('inp-tr-fe').value = state.fees.transfer.fee;
+      $('lbl-tr-fe').textContent = f(state.fees.transfer.fee);
+      $('inp-ca-sp').value = state.fees.card.spread;
+      $('lbl-ca-sp').textContent = f(state.fees.card.spread);
+      $('inp-ca-fe').value = state.fees.card.fee;
+      $('lbl-ca-fe').textContent = f(state.fees.card.fee);
+      $('inp-cs-sp').value = state.fees.cash.spread;
+      $('lbl-cs-sp').textContent = f(state.fees.cash.spread);
+      $('inp-cs-fe').value = state.fees.cash.fee;
+      $('lbl-cs-fe').textContent = f(state.fees.cash.fee);
+    }
+
+    function resetFees() {
+      state.fees = {
+        transfer: { spread: 0.8, fee: 0.0 },
+        card:     { spread: 1.0, fee: 2.5 },
+        cash:     { spread: 1.5, fee: 0.2 },
+      };
+      syncFeeLabels();
+      renderConvert();
+      showToast('Đã khôi phục mức phí mặc định');
+    }
+
+    function renderConvert() {
+      const { from, to, amount } = state;
+      $('amount-echo').textContent = `${formatSmartAmount(amount, from)} ${from}`;
+      $('amount-unit').innerHTML = `${getFlagSVG(from, 18)}<span>${from}</span>`;
+      renderPickerTrigger('from');
+      renderPickerTrigger('to');
+      renderQuickAmounts();
+      renderPresets();
+
+      const midDirect = getMidRate(from, to);
+      const midInv = midDirect > 0 ? 1 / midDirect : 0;
+      if (from === 'VND' && to !== 'VND') {
+        $('spot-strip').innerHTML = `<span><strong>1 ${to}</strong> ≈ ${formatRate(midInv)} VND</span><span style="opacity:0.75">1 VND ≈ ${formatRate(midDirect)} ${to}</span>`;
+      } else {
+        $('spot-strip').innerHTML = `<span><strong>1 ${from}</strong> ≈ ${formatRate(midDirect)} ${to}</span><span style="opacity:0.75">1 ${to} ≈ ${formatRate(midInv)} ${from}</span>`;
+      }
+
+      const list = ['transfer', 'card', 'cash'].map((m) => calcMethod(m, from, to, amount));
+      lastMethodList = list;
+      const sorted = [...list].sort((a, b) => a.totalCostVND - b.totalCostVND);
+      const best = sorted[0];
+      const worst = sorted[sorted.length - 1];
+      const sel = list.find((x) => x.method === state.method);
+
+      // Hero card
+      $('hero-dual-flags').innerHTML = getFlagSVG(from, 24) + getFlagSVG(to, 24);
+      $('hero-method-lbl').textContent = sel.label;
+      $('hero-amount').textContent = formatSmartAmount(sel.finalOut, to);
+      $('hero-ccy-pill').innerHTML = `${getFlagSVG(to, 22)}<span>${to}</span>`;
+
+      if (to !== 'VND' && sel.finalOut > 0 && sel.finalOut < 1) {
+        $('hero-approx').textContent = `≈ ${sel.finalOut.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${to}`;
+        $('hero-approx').classList.remove('hidden');
+      } else {
+        $('hero-approx').classList.add('hidden');
+      }
+
+      const badge = $('hero-badge');
+      const diffBest = sel.totalCostVND - best.totalCostVND;
+      if (sel.method === best.method) {
+        badge.className = 'hero-badge';
+        badge.textContent = 'Tiết kiệm nhất';
+      } else if (sel.method === worst.method) {
+        badge.className = 'hero-badge high';
+        badge.textContent = `Đắt hơn ${formatVND(diffBest)} so với ${best.short}`;
+      } else {
+        badge.className = 'hero-badge warn';
+        badge.textContent = `Đắt hơn ${formatVND(diffBest)} so với ${best.short}`;
+      }
+
+      $('hero-note').textContent = from === 'VND' && to !== 'VND'
+        ? `Tỷ giá áp dụng: ${sel.humanRateText} · Phí ẩn & chênh lệch ≈ ${formatVND(sel.totalCostVND)}`
+        : `Tỷ giá áp dụng: ${sel.humanRateText} · Tổng hao hụt ≈ ${formatVND(sel.totalCostVND)}`;
+
+      $('hstat-mid').textContent = `${formatSmartAmount(sel.midOut, to)} ${to}`;
+      $('hstat-spread').textContent = formatVND(sel.spreadVND);
+      $('hstat-spread-sub').textContent = `${sel.spreadPct.toFixed(1).replace('.', ',')}%`;
+      $('hstat-fee').textContent = formatVND(sel.feeVND);
+      $('hstat-fee-sub').textContent = `${sel.feePct.toFixed(1).replace('.', ',')}%`;
+
+      // Comparison cards
+      $('cmp-grid').innerHTML = list.map((item) => {
+        let tag = `<span class="tag tag-warn">Cân bằng</span>`;
+        if (item.method === best.method) tag = `<span class="tag tag-best">Tối ưu nhất</span>`;
+        else if (item.method === worst.method) tag = `<span class="tag tag-high">Cao nhất</span>`;
+        const vsBest = item.totalCostVND - best.totalCostVND;
+        return `
+          <div class="cmp-card ${item.method === state.method ? 'selected' : ''} ${item.method === best.method ? 'best' : ''}" onclick="setMethod('${item.method}')">
+            <div>
+              <div class="cmp-top">
+                <div class="cmp-title">${esc(item.label)}</div>
+                ${tag}
+              </div>
+              <div class="cmp-val tabular" style="margin-top:8px">${formatSmartAmount(item.finalOut, to)} ${to}</div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px" class="tabular">${esc(item.humanRateText)}</div>
+            </div>
+            <div class="cmp-list tabular">
+              <div class="cmp-row"><span>Spread (${item.spreadPct.toFixed(1).replace('.', ',')}%)</span><strong>${formatVND(item.spreadVND)}</strong></div>
+              <div class="cmp-row"><span>Phí (${item.feePct.toFixed(1).replace('.', ',')}%)</span><strong>${formatVND(item.feeVND)}</strong></div>
+              <div class="cmp-row"><span>Tổng chi phí</span><strong style="color:${item.method === worst.method ? 'var(--rose-text)' : 'var(--text-main)'}">${formatVND(item.totalCostVND)}</strong></div>
+              <div class="cmp-row"><span>So với tối ưu</span><strong style="color:${vsBest < 0.01 ? 'var(--emerald-text)' : 'var(--rose-text)'}">${vsBest < 0.01 ? 'Thấp nhất' : '+' + formatVND(vsBest)}</strong></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      renderBarSVG(list);
+      renderExplainer();
+      renderMultiGrid();
+      renderCrossRateModule();
+    }
+
+    function renderBarSVG(list) {
+      if (!list || !list.length) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const txtCol = isDark ? '#E2E8F0' : '#0B1B3B';
+      const trackCol = isDark ? '#081124' : '#E7F0FD';
+      const xStart = 112, barMaxW = 398, rowH = 38;
+      const maxFee = Math.max(1, ...list.map((x) => x.spreadVND + x.feeVND));
+      const maxTot = Math.max(1, ...list.map((x) => x.baseVND + x.spreadVND + x.feeVND));
+
+      let html = '';
+      list.forEach((item, idx) => {
+        const y = 11 + idx * rowH;
+        html += `<text x="0" y="${y + 15}" font-size="12" font-weight="700" fill="${txtCol}">${esc(item.short)}</text>`;
+        html += `<rect x="${xStart}" y="${y + 2}" width="${barMaxW}" height="18" rx="9" fill="${trackCol}" />`;
+
+        if (state.chartMode === 'fee') {
+          const wSp = (item.spreadVND / maxFee) * barMaxW;
+          const wFe = (item.feeVND / maxFee) * barMaxW;
+          html += `<rect x="${xStart}" y="${y + 2}" width="${Math.max(0, wSp)}" height="18" rx="9" fill="#D97706" />`;
+          if (wFe > 0) html += `<rect x="${xStart + Math.max(0, wSp)}" y="${y + 2}" width="${Math.max(3, wFe)}" height="18" rx="4" fill="#E11D48" />`;
+          html += `<text x="${xStart + barMaxW + 10}" y="${y + 15}" font-size="11.5" font-weight="700" fill="${txtCol}" class="tabular">${formatVND(item.totalCostVND)}</text>`;
+        } else {
+          const wB = (item.baseVND / maxTot) * barMaxW;
+          const wS = (item.spreadVND / maxTot) * barMaxW;
+          const wF = (item.feeVND / maxTot) * barMaxW;
+          html += `<rect x="${xStart}" y="${y + 2}" width="${Math.max(3, wB)}" height="18" rx="9" fill="#93C5FD" />`;
+          html += `<rect x="${xStart + wB}" y="${y + 2}" width="${Math.max(0, wS)}" height="18" fill="#D97706" />`;
+          if (wF > 0) html += `<rect x="${xStart + wB + wS}" y="${y + 2}" width="${Math.max(2, wF)}" height="18" rx="4" fill="#E11D48" />`;
+          html += `<text x="${xStart + barMaxW + 10}" y="${y + 15}" font-size="11.5" font-weight="700" fill="${txtCol}" class="tabular">${formatSmartAmount(item.finalOut, state.to)} ${state.to}</text>`;
+        }
+      });
+      $('bar-svg').innerHTML = html;
+    }
+
+    function renderExplainer() {
+      const { from, to } = state;
+      const isBuyFX = from === 'VND' && to !== 'VND';
+      const dispBase = isBuyFX ? to : from;
+      const dispQuote = isBuyFX ? 'VND' : to;
+      const mid = getMidRate(dispBase, dispQuote);
+      const sp = state.fees.transfer.spread / 100;
+      const bid = mid * (1 - sp);
+      const ask = mid * (1 + sp);
+
+      $('exp-flags').innerHTML = getFlagSVG(dispBase, 20) + getFlagSVG(dispQuote, 20);
+      $('spec-pair-lbl').textContent = `Cặp tỷ giá tham chiếu: ${dispBase}/${dispQuote} (biên độ mẫu ±${state.fees.transfer.spread.toFixed(1).replace('.', ',')}%)`;
+      $('spec-bid').textContent = `${formatRate(bid)} ${dispQuote}`;
+      $('spec-mid').textContent = `${formatRate(mid)} ${dispQuote}`;
+      $('spec-ask').textContent = `${formatRate(ask)} ${dispQuote}`;
+    }
+
+    function renderMultiGrid() {
+      $('multi-title').textContent = `Bảng quy đổi nhanh từ ${formatSmartAmount(state.amount, state.from)} ${state.from}`;
+      const others = Object.entries(CURRENCIES).filter(([code]) => code !== state.from);
+      $('multi-grid').innerHTML = others.map(([code, info]) => {
+        const rate = getMidRate(state.from, code);
+        const val = state.amount * rate;
+        const unit = state.from === 'VND'
+          ? `1 ${code} ≈ ${formatRate(1 / rate)} VND`
+          : `1 ${state.from} ≈ ${formatRate(rate)} ${code}`;
+        return `
+          <button type="button" class="m-tile ${code === state.to ? 'active' : ''}" onclick="pickTarget('${code}')">
+            <div class="m-top">
+              ${getFlagSVG(code, 30)}
+              <div style="min-width:0">
+                <div class="m-code">${code}</div>
+                <div class="m-name">${esc(info.name)}</div>
+              </div>
+            </div>
+            <div class="m-val tabular">${formatSmartAmount(val, code)} ${code}</div>
+            <div class="m-rate tabular">${esc(unit)}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function pickTarget(code) {
+      state.to = code;
+      syncDefaultIrDiff();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã chuyển đích sang ${code}`);
+    }
+
+    // =====================================================================
+    // TAB SWITCHING & TAB 2 (HISTORICAL + SIGNAL + FORWARD)
+    // =====================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      $('view-convert').classList.toggle('hidden', tab !== 'convert');
+      $('view-timing').classList.toggle('hidden', tab !== 'timing');
+      $('tab-convert').classList.toggle('active', tab === 'convert');
+      $('tab-timing').classList.toggle('active', tab === 'timing');
+      closeAllPickers();
+      if (tab === 'timing') loadHistoricalSeries();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setTimeframe(days) {
+      state.timeframe = days;
+      [7, 14, 30].forEach((d) => $('tf-' + d).classList.toggle('active', d === days));
+      loadHistoricalSeries();
+    }
+
+    function sampleDates(days) {
+      const count = days === 7 ? 7 : days === 14 ? 8 : 10;
+      const dates = [];
+      const today = new Date();
+      for (let i = count - 1; i >= 0; i--) {
+        const offset = Math.round((i / (count - 1)) * (days - 1));
+        const d = new Date(today);
+        d.setDate(today.getDate() - offset);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        dates.push({ iso: `${yyyy}-${mm}-${dd}`, label: i === 0 ? 'Hôm nay' : `${dd}/${mm}`, isToday: i === 0 });
+      }
+      return dates;
+    }
+
+    async function fetchHistoricalDay(iso) {
+      if (state.historyCache.has(iso)) return state.historyCache.get(iso);
+      const data = await fetchWithTimeout(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${iso}/v1/currencies/usd.json`, 4200);
+      if (data && data.usd) {
+        state.historyCache.set(iso, data.usd);
+        return data.usd;
+      }
+      throw new Error('No historical snapshot');
+    }
+
+    function buildWaveFallback(dates, spotRate) {
+      const seedStr = `${state.from}-${state.to}-${state.timeframe}`;
+      let seed = seedStr.split('').reduce((a, c) => a + c.charCodeAt(0) * 19, 17);
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      return dates.map((d, i) => {
+        if (d.isToday) return { ...d, rate: spotRate };
+        const t = i / (dates.length - 1);
+        const wave = Math.sin(t * Math.PI * 2.5) * 0.0085 + (rand() - 0.5) * 0.007;
+        return { ...d, rate: spotRate * (1 + wave) };
+      });
+    }
+
+    async function loadHistoricalSeries() {
+      const { from, to, amount } = state;
+      const isBuyFX = from === 'VND' && to !== 'VND';
+      const isSellFX = from !== 'VND' && to === 'VND';
+      const dispBase = isBuyFX ? to : from;
+      const dispQuote = isBuyFX ? 'VND' : to;
+      const spotNow = getMidRate(dispBase, dispQuote);
+
+      $('t-dual-flags').innerHTML = getFlagSVG(from, 26) + getFlagSVG(to, 26);
+      $('fwd-dual-flags').innerHTML = getFlagSVG(from, 24) + getFlagSVG(to, 24);
+      $('t-pair-title').textContent = `${from} → ${to}`;
+      $('t-dir-badge').textContent = isBuyFX ? 'Đang mua ngoại tệ' : (isSellFX ? 'Đang bán ngoại tệ' : 'Quy đổi chéo');
+      $('t-amt-badge').textContent = `${formatSmartAmount(amount, from)} ${from}`;
+      $('fwd-amt-ref').textContent = `${formatSmartAmount(amount, from)} ${from}`;
+      $('chart-title').textContent = `Diễn biến tỷ giá Spot ${dispBase}/${dispQuote} (${state.timeframe} ngày)`;
+
+      const srcBadge = $('t-src-badge');
+      srcBadge.className = 'tag tag-mid';
+      srcBadge.textContent = 'Đang tải lịch sử...';
+
+      const dates = sampleDates(state.timeframe);
+      const results = await Promise.allSettled(
+        dates.map((d) => (d.isToday ? Promise.resolve(null) : fetchHistoricalDay(d.iso)))
+      );
+
+      const pts = [];
+      let realCount = 0;
+      results.forEach((res, i) => {
+        const d = dates[i];
+        if (d.isToday) {
+          pts.push({ ...d, rate: spotNow });
+          realCount++;
+        } else if (res.status === 'fulfilled' && res.value) {
+          const rB = res.value[dispBase.toLowerCase()];
+          const rQ = res.value[dispQuote.toLowerCase()];
+          if (typeof rB === 'number' && typeof rQ === 'number' && rB > 0) {
+            pts.push({ ...d, rate: rQ / rB });
+            realCount++;
+          }
+        }
+      });
+
+      if (realCount >= 5) {
+        state.series = pts;
+        state.historyIsReal = true;
+        srcBadge.className = 'tag tag-best';
+        srcBadge.textContent = 'Dữ liệu lịch sử thực tế';
+      } else {
+        state.series = buildWaveFallback(dates, spotNow);
+        state.historyIsReal = false;
+        srcBadge.className = 'tag tag-warn';
+        srcBadge.textContent = 'Biểu đồ mô phỏng';
+      }
+
+      renderTimingUI(dispBase, dispQuote, isBuyFX);
+    }
+
+    function renderTimingUI(dispBase, dispQuote, isBuyFX) {
+      const data = state.series;
+      if (!data.length) return;
+      const vals = data.map((p) => p.rate);
+      const today = vals[vals.length - 1];
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const avgV = vals.reduce((a, b) => a + b, 0) / vals.length;
+
+      const deltaPct = (v) => v > 0 ? ((today - v) / v) * 100 : 0;
+      const fmtDelta = (pct) => `${pct >= 0 ? '+' : ''}${pct.toFixed(2).replace('.', ',')}% so với hôm nay`;
+
+      $('kpi-now').textContent = `${formatRate(today)} ${dispQuote}`;
+      $('kpi-min').textContent = `${formatRate(minV)} ${dispQuote}`;
+      $('kpi-min-d').textContent = fmtDelta(deltaPct(minV));
+      $('kpi-max').textContent = `${formatRate(maxV)} ${dispQuote}`;
+      $('kpi-max-d').textContent = fmtDelta(deltaPct(maxV));
+      $('kpi-avg').textContent = `${formatRate(avgV)} ${dispQuote}`;
+      $('kpi-avg-d').textContent = fmtDelta(deltaPct(avgV));
+
+      const range = Math.max(1e-9, maxV - minV);
+      const pctPos = Math.max(0, Math.min(100, ((today - minV) / range) * 100));
+      const favor = isBuyFX ? (100 - pctPos) : pctPos;
+      $('gauge-marker').style.left = `${pctPos.toFixed(1)}%`;
+      $('gauge-pct').textContent = `${Math.round(pctPos)}% biên độ`;
+      $('gauge-low').textContent = formatRate(minV);
+      $('gauge-high').textContent = formatRate(maxV);
+
+      const card = $('signal-card');
+      const pill = $('sig-pill');
+      const vsAvg = deltaPct(avgV);
+
+      if (favor >= 62) {
+        card.className = 'signal-card';
+        pill.textContent = '● NÊN CHỐT HÔM NAY';
+        $('sig-title').textContent = isBuyFX
+          ? `Tỷ giá ${dispBase}/${dispQuote} đang ở vùng thấp có lợi`
+          : `Tỷ giá ${dispBase}/${dispQuote} đang ở vùng cao thuận lợi`;
+        $('sig-desc').textContent = `Tỷ giá hiện tại (${formatRate(today)} ${dispQuote}) đang ${vsAvg <= 0 ? 'thấp hơn' : 'cao hơn'} ${Math.abs(vsAvg).toFixed(2).replace('.', ',')}% so với mức trung bình ${state.timeframe} ngày. Đây là thời điểm tốt để chốt giao dịch đổi tiền.`;
+      } else if (favor >= 36) {
+        card.className = 'signal-card amber';
+        pill.textContent = '● CÂN NHẮC CHỐT MỘT PHẦN';
+        $('sig-title').textContent = 'Tỷ giá đang ở vùng trung bình kỳ';
+        $('sig-desc').textContent = `Mức giá hiện tại dao động gần trung bình ${state.timeframe} ngày (${formatRate(avgV)} ${dispQuote}). Nếu đổi khoản tiền lớn, bạn có thể chia làm 2 đợt để giảm rủi ro biến động.`;
+      } else {
+        card.className = 'signal-card rose';
+        pill.textContent = '● CÓ THỂ CHỜ HOẶC CHIA NHỎ';
+        $('sig-title').textContent = isBuyFX
+          ? `Tỷ giá ${dispBase}/${dispQuote} đang sát vùng cao của kỳ`
+          : `Tỷ giá ${dispBase}/${dispQuote} đang sát vùng thấp của kỳ`;
+        $('sig-desc').textContent = `Giá hiện tại chưa quá thuận lợi so với mặt bằng ${state.timeframe} ngày gần nhất. Nếu chưa gấp, bạn có thể theo dõi thêm hoặc mô phỏng khóa tỷ giá Forward bên dưới.`;
+      }
+
+      renderSpotChart(dispBase, dispQuote, isBuyFX);
+      renderForward();
+    }
+
+    function renderSpotChart(dispBase, dispQuote, isBuyFX) {
+      const data = state.series;
+      if (!data.length) return;
+      if (!dispBase) {
+        const buy = state.from === 'VND' && state.to !== 'VND';
+        dispBase = buy ? state.to : state.from;
+        dispQuote = buy ? 'VND' : state.to;
+        isBuyFX = buy;
+      }
+      const W = 760, H = 275, pL = 74, pR = 28, pT = 24, pB = 34;
+      const vals = data.map((p) => p.rate);
+      const today = vals[vals.length - 1];
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const pad = Math.max(1e-6, (maxV - minV) * 0.28);
+      const yMin = minV - pad, yMax = maxV + pad;
+      const avgV = vals.reduce((a, b) => a + b, 0) / vals.length;
+
+      const xPos = (i) => pL + (data.length === 1 ? 0 : (i / (data.length - 1)) * (W - pL - pR));
+      const yPos = (v) => pT + ((yMax - v) / (yMax - yMin)) * (H - pT - pB);
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridCol = isDark ? 'rgba(96,165,250,0.14)' : '#E2ECFC';
+      const txtCol = isDark ? '#8DA2C0' : '#64748B';
+
+      const pts = data.map((d, i) => ({ x: xPos(i), y: yPos(d.rate), ...d }));
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${H - pB} L ${pts[0].x.toFixed(1)} ${H - pB} Z`;
+
+      const minIdx = vals.indexOf(minV);
+      const maxIdx = vals.indexOf(maxV);
+      const yAvg = yPos(avgV);
+
+      let grids = '';
+      for (let g = 0; g <= 3; g++) {
+        const gv = yMin + (g / 3) * (yMax - yMin);
+        const gy = yPos(gv);
+        grids += `<line x1="${pL}" y1="${gy}" x2="${W - pR}" y2="${gy}" stroke="${gridCol}" stroke-width="1" stroke-dasharray="3 3"/>`;
+        grids += `<text x="${pL - 10}" y="${gy + 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="${txtCol}" class="tabular">${formatRate(gv)}</text>`;
+      }
+
+      const step = Math.max(1, Math.floor(data.length / 6));
+      let xLbls = '';
+      pts.forEach((p, i) => {
+        if (i === 0 || i === pts.length - 1 || i % step === 0) {
+          xLbls += `<text x="${p.x}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${txtCol}">${esc(p.label)}</text>`;
+        }
+      });
+
+      const hits = pts.map((p) => {
+        const diffToday = today > 0 ? ((p.rate - today) / today) * 100 : 0;
+        const good = isBuyFX ? p.rate <= avgV : p.rate >= avgV;
+        return `<rect x="${p.x - 18}" y="${pT}" width="36" height="${H - pT - pB}" fill="transparent" style="cursor:pointer"
+          onmouseenter="showTip('${esc(p.label)}','${esc(dispBase)}','${esc(dispQuote)}',${p.rate},${diffToday},${good},${p.x},${p.y})"
+          onmouseleave="hideTip()"
+          ontouchstart="showTip('${esc(p.label)}','${esc(dispBase)}','${esc(dispQuote)}',${p.rate},${diffToday},${good},${p.x},${p.y})" />`;
+      }).join('');
+
+      const todayPt = pts[pts.length - 1];
+      $('spot-svg').innerHTML = `
+        <defs>
+          <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        ${grids}
+        <line x1="${pL}" y1="${yAvg}" x2="${W - pR}" y2="${yAvg}" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="${W - pR}" y="${yAvg - 6}" text-anchor="end" font-size="10" font-weight="700" fill="#64748B">TB: ${formatRate(avgV)}</text>
+        <path d="${areaD}" fill="url(#areaBlue)"/>
+        <path d="${lineD}" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+        <line id="xhair" x1="0" y1="${pT}" x2="0" y2="${H - pB}" stroke="#2563EB" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+        <circle cx="${pts[minIdx].x}" cy="${pts[minIdx].y}" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="${pts[maxIdx].x}" cy="${pts[maxIdx].y}" r="5" fill="#E11D48" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="${todayPt.x}" cy="${todayPt.y}" r="10" fill="#2563EB" opacity="0.22"/>
+        <circle cx="${todayPt.x}" cy="${todayPt.y}" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.2"/>
+        ${xLbls}
+        ${hits}
+      `;
+    }
+
+    function showTip(label, base, quote, rate, diffToday, isGood, sx, sy) {
+      const tip = $('spot-tip');
+      const xh = $('xhair');
+      if (xh) { xh.setAttribute('x1', sx); xh.setAttribute('x2', sx); xh.setAttribute('opacity', '0.6'); }
+      const sign = diffToday > 0 ? '+' : '';
+      tip.innerHTML = `
+        <div style="font-weight:700;color:#93C5FD">${esc(label)}</div>
+        <div>1 ${esc(base)} = <strong>${formatRate(rate)} ${esc(quote)}</strong></div>
+        <div style="color:${isGood ? '#6EE7B7' : '#FDA4AF'}">${sign}${diffToday.toFixed(2).replace('.', ',')}% so với hôm nay</div>
+      `;
+      tip.style.left = `${(sx / 760) * 100}%`;
+      tip.style.top = `${Math.max(20, (sy / 275) * 100)}%`;
+      tip.classList.remove('hidden');
+    }
+    function hideTip() {
+      $('spot-tip').classList.add('hidden');
+      const xh = $('xhair');
+      if (xh) xh.setAttribute('opacity', '0');
+    }
+
+    // Forward Simulator
+    function syncDefaultIrDiff() {
+      const isBuyFX = state.from === 'VND' && state.to !== 'VND';
+      const dispBase = isBuyFX ? state.to : state.from;
+      const dispQuote = isBuyFX ? 'VND' : state.to;
+      const diff = (CURRENCIES[dispQuote]?.ir ?? 3.0) - (CURRENCIES[dispBase]?.ir ?? 3.0);
+      state.irDiff = Math.max(-4, Math.min(5, +diff.toFixed(2)));
+      if ($('inp-ir-diff')) $('inp-ir-diff').value = state.irDiff;
+    }
+    function setFwdTerm(t) {
+      state.fwdTerm = t;
+      [30, 60, 90].forEach((k) => $('term-' + k).classList.toggle('active', k === t));
+      renderForward();
+    }
+    function setShock(val) {
+      state.shock = val;
+      $('inp-shock').value = val;
+      renderForward();
+    }
+
+    function renderForward() {
+      const irDiff = parseFloat($('inp-ir-diff').value) || 0;
+      const shock = parseFloat($('inp-shock').value) || 0;
+      state.irDiff = irDiff;
+      state.shock = shock;
+
+      $('lbl-ir-diff').textContent = `${irDiff > 0 ? '+' : ''}${irDiff.toFixed(2).replace('.', ',')}%/năm`;
+      $('lbl-shock').textContent = `${shock > 0 ? '+' : ''}${shock.toFixed(1).replace('.', ',')}%`;
+      $('lbl-shock').style.color = shock > 0 ? 'var(--rose-text)' : (shock < 0 ? 'var(--emerald-text)' : 'var(--text-muted)');
+
+      const { from, to, amount, fwdTerm } = state;
+      const isBuyFX = from === 'VND' && to !== 'VND';
+      const dispBase = isBuyFX ? to : from;
+      const dispQuote = isBuyFX ? 'VND' : to;
+      const S = getMidRate(dispBase, dispQuote);
+      const rB = (CURRENCIES[dispBase]?.ir ?? 3.0) / 100;
+      const rQ = rB + irDiff / 100;
+      const t = fwdTerm / 360;
+      const F = S * (1 + rQ * t) / (1 + rB * t);
+      const S_future = S * (1 + shock / 100);
+
+      $('fwd-spot').textContent = `${formatRate(S)} ${dispQuote}`;
+      $('fwd-rate').textContent = `${formatRate(F)} ${dispQuote}`;
+      $('fwd-future').textContent = `${formatRate(S_future)} ${dispQuote}`;
+
+      const outLock = isBuyFX ? (F > 0 ? amount / F : 0) : amount * F;
+      const outSpot = isBuyFX ? (S_future > 0 ? amount / S_future : 0) : amount * S_future;
+
+      $('fwd-out-lock').textContent = `${formatSmartAmount(outLock, to)} ${to}`;
+      $('fwd-out-lock-sub').textContent = `Cố định trong ${fwdTerm} ngày ở ${formatRate(F)} ${dispQuote}`;
+      $('fwd-out-spot').textContent = `${formatSmartAmount(outSpot, to)} ${to}`;
+      $('fwd-out-spot-sub').textContent = `Thanh toán theo Spot ${formatRate(S_future)} ${dispQuote}`;
+
+      const diff = outLock - outSpot;
+      const box = $('fwd-conclusion');
+      if (diff >= 0) {
+        box.className = 'fwd-note';
+        box.innerHTML = `Khóa <strong>Forward ${fwdTerm} ngày</strong> giúp bạn <strong>tiết kiệm được ${formatSmartAmount(diff, to)} ${to}</strong> so với chờ thanh toán theo Spot giả định (${shock > 0 ? '+' : ''}${shock.toFixed(1).replace('.', ',')}%).`;
+      } else {
+        box.className = 'fwd-note amber';
+        box.innerHTML = `Ở kịch bản này, chờ <strong>Spot đáo hạn</strong> chênh lệch có lợi hơn <strong>${formatSmartAmount(Math.abs(diff), to)} ${to}</strong>. Đổi lại, <strong>Forward</strong> loại bỏ hoàn toàn rủi ro biến động bất ngờ.`;
+      }
+    }
+
+    function renderAll() {
+      renderConvert();
+      if (state.activeTab === 'timing' && state.series.length) {
+        const isBuyFX = state.from === 'VND' && state.to !== 'VND';
+        renderTimingUI(isBuyFX ? state.to : state.from, isBuyFX ? 'VND' : state.to, isBuyFX);
+      }
+    }
+
+    // =====================================================================
+    // INTEGRATED CROSS-RATE (BID / ASK) MODULE
+    // =====================================================================
+    function xrFlag(code, size = 20) {
+      if (FLAG_ART[code]) return getFlagSVG(code, size);
+      return `<span class="flag-circle" style="width:${size}px;height:${size}px;background:#DBEAFE;color:#1E40AF;font-size:${Math.max(8, Math.round(size * 0.42))}px;font-weight:800">${esc((code || '?').slice(0, 2))}</span>`;
+    }
+
+    function xrFmtRate(val) {
+      if (!Number.isFinite(val) || val <= 0) return '—';
+      if (val >= 1000) return val.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+      if (val >= 10) return val.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (val >= 0.1) return val.toLocaleString('vi-VN', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      if (val >= 0.001) return val.toLocaleString('vi-VN', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+      return val.toLocaleString('vi-VN', { minimumFractionDigits: 8, maximumFractionDigits: 8 });
+    }
+
+    function xrRoundInput(val) {
+      if (!Number.isFinite(val) || val <= 0) return 0;
+      if (val >= 1000) return Number(val.toFixed(2));
+      if (val >= 10) return Number(val.toFixed(4));
+      if (val >= 0.01) return Number(val.toFixed(6));
+      return Number(val.toFixed(8));
+    }
+
+    function setXrMode(mode) {
+      state.xrMode = mode;
+      $('xr-mode-auto').classList.toggle('active', mode === 'auto');
+      $('xr-mode-custom').classList.toggle('active', mode === 'custom');
+      $('xr-presets').classList.toggle('hidden', mode !== 'custom');
+      $('xr-codes-row').classList.toggle('hidden', mode !== 'custom');
+
+      ['xr-b1', 'xr-a1', 'xr-b2', 'xr-a2'].forEach((id) => {
+        $(id).readOnly = (mode === 'auto');
+      });
+
+      if (mode === 'custom') {
+        applyXrPreset(state.xrPresetIdx);
+      } else {
+        renderCrossRateModule();
+      }
+    }
+
+    function applyXrPreset(idx) {
+      const p = XR_PRESETS[idx];
+      if (!p) return;
+      state.xrPresetIdx = idx;
+      state.xrConv = p.conv;
+      state.xrA = p.A;
+      state.xrB = p.B;
+      state.xrC = p.C;
+      state.xrB1 = p.b1;
+      state.xrA1 = p.a1;
+      state.xrB2 = p.b2;
+      state.xrA2 = p.a2;
+      state.xrAmt = p.amt;
+
+      [0, 1, 2].forEach((i) => $('xr-pre-' + i).classList.toggle('active', i === idx));
+      $('xr-code-a').value = p.A;
+      $('xr-code-b').value = p.B;
+      $('xr-code-c').value = p.C;
+      $('xr-b1').value = p.b1;
+      $('xr-a1').value = p.a1;
+      $('xr-b2').value = p.b2;
+      $('xr-a2').value = p.a2;
+      $('xr-prac-amt').value = p.amt;
+
+      renderCrossRateCalc();
+    }
+
+    function setXrConv(conv) {
+      state.xrConv = conv;
+      if (state.xrMode === 'auto') {
+        syncXrAutoRates();
+      }
+      renderCrossRateCalc();
+    }
+
+    function onXrCodeInput() {
+      state.xrA = ($('xr-code-a').value || 'A').trim().toUpperCase().slice(0, 3) || 'A';
+      state.xrB = ($('xr-code-b').value || 'B').trim().toUpperCase().slice(0, 3) || 'B';
+      state.xrC = ($('xr-code-c').value || 'C').trim().toUpperCase().slice(0, 3) || 'C';
+      renderCrossRateCalc();
+    }
+
+    function onXrRateInput() {
+      state.xrB1 = parseFloat($('xr-b1').value);
+      state.xrA1 = parseFloat($('xr-a1').value);
+      state.xrB2 = parseFloat($('xr-b2').value);
+      state.xrA2 = parseFloat($('xr-a2').value);
+      renderCrossRateCalc();
+    }
+
+    function syncXrAutoRates() {
+      const A = state.from;
+      const B = state.to;
+      const C = (A === 'USD' || B === 'USD') ? 'EUR' : 'USD';
+      const sp = Math.max(0.001, (state.fees.transfer.spread || 0.8) / 100);
+
+      state.xrA = A;
+      state.xrB = B;
+      state.xrC = C;
+      state.xrAmt = state.amount > 0 ? state.amount : 10000;
+
+      let m1, m2;
+      if (state.xrConv === 'dd') {
+        m1 = getMidRate(A, C);
+        m2 = getMidRate(B, C);
+      } else if (state.xrConv === 'ii') {
+        m1 = getMidRate(C, A);
+        m2 = getMidRate(C, B);
+      } else {
+        m1 = getMidRate(A, C);
+        m2 = getMidRate(C, B);
+      }
+
+      state.xrB1 = xrRoundInput(m1 * (1 - sp));
+      state.xrA1 = xrRoundInput(m1 * (1 + sp));
+      state.xrB2 = xrRoundInput(m2 * (1 - sp));
+      state.xrA2 = xrRoundInput(m2 * (1 + sp));
+
+      $('xr-b1').value = state.xrB1;
+      $('xr-a1').value = state.xrA1;
+      $('xr-b2').value = state.xrB2;
+      $('xr-a2').value = state.xrA2;
+      $('xr-prac-amt').value = state.xrAmt;
+    }
+
+    function renderCrossRateModule() {
+      if (state.xrMode === 'auto') {
+        syncXrAutoRates();
+      }
+      renderCrossRateCalc();
+    }
+
+    function renderCrossRateCalc() {
+      const { xrA: A, xrB: B, xrC: C, xrConv: conv } = state;
+      ['dd', 'ii', 'di'].forEach((k) => $('xr-conv-' + k).classList.toggle('active', k === conv));
+
+      $('xr-conv-dd-sub').textContent = `${A}/${C} & ${B}/${C}`;
+      $('xr-conv-ii-sub').textContent = `${C}/${A} & ${C}/${B}`;
+      $('xr-conv-di-sub').textContent = `${A}/${C} & ${C}/${B}`;
+
+      let p1Base, p1Quote, p2Base, p2Quote;
+      let formulaHTML = '';
+      if (conv === 'dd') {
+        p1Base = A; p1Quote = C; p2Base = B; p2Quote = C;
+        formulaHTML = `
+          <div class="xr-eq-card bid">
+            <span>Mua(${A}/${B}) =</span>
+            <span class="xr-frac"><span class="xr-frac-num">Mua(${A}/${C})</span><span class="xr-frac-den">Bán(${B}/${C})</span></span>
+          </div>
+          <div class="xr-eq-card ask">
+            <span>Bán(${A}/${B}) =</span>
+            <span class="xr-frac"><span class="xr-frac-num">Bán(${A}/${C})</span><span class="xr-frac-den">Mua(${B}/${C})</span></span>
+          </div>`;
+      } else if (conv === 'ii') {
+        p1Base = C; p1Quote = A; p2Base = C; p2Quote = B;
+        formulaHTML = `
+          <div class="xr-eq-card bid">
+            <span>Mua(${A}/${B}) =</span>
+            <span class="xr-frac"><span class="xr-frac-num">Mua(${C}/${B})</span><span class="xr-frac-den">Bán(${C}/${A})</span></span>
+          </div>
+          <div class="xr-eq-card ask">
+            <span>Bán(${A}/${B}) =</span>
+            <span class="xr-frac"><span class="xr-frac-num">Bán(${C}/${B})</span><span class="xr-frac-den">Mua(${C}/${A})</span></span>
+          </div>`;
+      } else {
+        p1Base = A; p1Quote = C; p2Base = C; p2Quote = B;
+        formulaHTML = `
+          <div class="xr-eq-card bid">
+            <span>Mua(${A}/${B}) = Mua(${A}/${C}) &times; Mua(${C}/${B})</span>
+          </div>
+          <div class="xr-eq-card ask">
+            <span>Bán(${A}/${B}) = Bán(${A}/${C}) &times; Bán(${C}/${B})</span>
+          </div>`;
+      }
+      $('xr-formula-banner').innerHTML = formulaHTML;
+
+      $('xr-p1-flags').innerHTML = xrFlag(p1Base, 20) + xrFlag(p1Quote, 20);
+      $('xr-p1-title').textContent = `${p1Base}/${p1Quote}`;
+      $('xr-p2-flags').innerHTML = xrFlag(p2Base, 20) + xrFlag(p2Quote, 20);
+      $('xr-p2-title').textContent = `${p2Base}/${p2Quote}`;
+      $('xr-res-flags').innerHTML = xrFlag(A, 22) + xrFlag(B, 22);
+      $('xr-res-pair').textContent = `Tỷ giá chéo ${A}/${B}`;
+      $('xr-res-bridge').textContent = `Trung gian: ${C}`;
+
+      const b1 = parseFloat($('xr-b1').value);
+      const a1 = parseFloat($('xr-a1').value);
+      const b2 = parseFloat($('xr-b2').value);
+      const a2 = parseFloat($('xr-a2').value);
+      const amt = Math.max(0, parseFloat($('xr-prac-amt').value) || 0);
+      state.xrAmt = amt;
+
+      const warnEl = $('xr-warn');
+      let warnMsg = '';
+      if (![b1, a1, b2, a2].every((v) => Number.isFinite(v) && v > 0)) {
+        warnMsg = 'Vui lòng nhập đầy đủ 4 mức tỷ giá lớn hơn 0.';
+      } else if (b1 > a1 || b2 > a2) {
+        warnMsg = 'Lưu ý: Tỷ giá Mua (Bid) không được lớn hơn tỷ giá Bán (Ask) trong cùng một cặp.';
+      }
+
+      if (warnMsg) {
+        warnEl.textContent = warnMsg;
+        warnEl.classList.remove('hidden');
+        $('xr-out-bid').textContent = '—';
+        $('xr-out-ask').textContent = '—';
+        $('xr-out-spread').textContent = '—';
+        $('xr-out-spread-pct').textContent = '—';
+        $('xr-preview-pill').innerHTML = `${xrFlag(A, 15)} <span>${A}/${B} qua ${C}</span>`;
+        $('xr-steps').innerHTML = `<div>Kiểm tra lại dữ liệu đầu vào để xem từng bước tính chi tiết.</div>`;
+        $('xr-prac-v1').textContent = '—';
+        $('xr-prac-v2').textContent = '—';
+        $('xr-prac-p1').textContent = '—';
+        $('xr-prac-p2').textContent = '—';
+        return;
+      }
+      warnEl.classList.add('hidden');
+
+      let bid, ask, step1, step2, path1, path2;
+      if (conv === 'dd') {
+        bid = b1 / a2;
+        ask = a1 / b2;
+        const midC1 = amt * b1;
+        const midC2 = amt * b2;
+        step1 = `<div>• <strong>Bước 1 (Mua ${A}/${B}):</strong> ${xrFmtRate(b1)} &divide; ${xrFmtRate(a2)} = <strong style="color:var(--emerald-text)">${xrFmtRate(bid)}</strong></div>`;
+        step2 = `<div>• <strong>Bước 2 (Bán ${A}/${B}):</strong> ${xrFmtRate(a1)} &divide; ${xrFmtRate(b2)} = <strong style="color:var(--cobalt)">${xrFmtRate(ask)}</strong></div>`;
+        path1 = `${formatSmartAmount(amt, A)} ${A} &rarr; ${formatSmartAmount(midC1, C)} ${C} (tại ${xrFmtRate(b1)}) &rarr; ${formatSmartAmount(amt * bid, B)} ${B} (tại ${xrFmtRate(a2)})`;
+        path2 = `${formatSmartAmount(amt, B)} ${B} &rarr; ${formatSmartAmount(midC2, C)} ${C} (tại ${xrFmtRate(b2)}) &rarr; ${formatSmartAmount(amt / ask, A)} ${A} (tại ${xrFmtRate(a1)})`;
+      } else if (conv === 'ii') {
+        bid = b2 / a1;
+        ask = a2 / b1;
+        const midC1 = amt / a1;
+        const midC2 = amt / a2;
+        step1 = `<div>• <strong>Bước 1 (Mua ${A}/${B}):</strong> ${xrFmtRate(b2)} &divide; ${xrFmtRate(a1)} = <strong style="color:var(--emerald-text)">${xrFmtRate(bid)}</strong></div>`;
+        step2 = `<div>• <strong>Bước 2 (Bán ${A}/${B}):</strong> ${xrFmtRate(a2)} &divide; ${xrFmtRate(b1)} = <strong style="color:var(--cobalt)">${xrFmtRate(ask)}</strong></div>`;
+        path1 = `${formatSmartAmount(amt, A)} ${A} &rarr; ${formatSmartAmount(midC1, C)} ${C} (tại ${xrFmtRate(a1)}) &rarr; ${formatSmartAmount(amt * bid, B)} ${B} (tại ${xrFmtRate(b2)})`;
+        path2 = `${formatSmartAmount(amt, B)} ${B} &rarr; ${formatSmartAmount(midC2, C)} ${C} (tại ${xrFmtRate(a2)}) &rarr; ${formatSmartAmount(amt / ask, A)} ${A} (tại ${xrFmtRate(b1)})`;
+      } else {
+        bid = b1 * b2;
+        ask = a1 * a2;
+        const midC1 = amt * b1;
+        const midC2 = amt / a2;
+        step1 = `<div>• <strong>Bước 1 (Mua ${A}/${B}):</strong> ${xrFmtRate(b1)} &times; ${xrFmtRate(b2)} = <strong style="color:var(--emerald-text)">${xrFmtRate(bid)}</strong></div>`;
+        step2 = `<div>• <strong>Bước 2 (Bán ${A}/${B}):</strong> ${xrFmtRate(a1)} &times; ${xrFmtRate(a2)} = <strong style="color:var(--cobalt)">${xrFmtRate(ask)}</strong></div>`;
+        path1 = `${formatSmartAmount(amt, A)} ${A} &rarr; ${formatSmartAmount(midC1, C)} ${C} (tại ${xrFmtRate(b1)}) &rarr; ${formatSmartAmount(amt * bid, B)} ${B} (tại ${xrFmtRate(b2)})`;
+        path2 = `${formatSmartAmount(amt, B)} ${B} &rarr; ${formatSmartAmount(midC2, C)} ${C} (tại ${xrFmtRate(a2)}) &rarr; ${formatSmartAmount(amt / ask, A)} ${A} (tại ${xrFmtRate(a1)})`;
+      }
+
+      const spreadAbs = ask - bid;
+      const spreadPct = bid > 0 ? (spreadAbs / bid) * 100 : 0;
+
+      $('xr-out-bid').textContent = xrFmtRate(bid);
+      $('xr-out-bid-sub').textContent = `Ngân hàng mua ${A} trả ${B}`;
+      $('xr-out-ask').textContent = xrFmtRate(ask);
+      $('xr-out-ask-sub').textContent = `Ngân hàng bán ${A} thu ${B}`;
+      $('xr-out-spread').textContent = xrFmtRate(spreadAbs);
+      $('xr-out-spread-pct').textContent = `Biên độ chênh: ${spreadPct.toFixed(2).replace('.', ',')}%`;
+
+      $('xr-preview-pill').innerHTML = `${xrFlag(A, 15)}${xrFlag(B, 15)}<span>${A}/${B}: ${xrFmtRate(bid)} – ${xrFmtRate(ask)}</span>`;
+      $('xr-steps').innerHTML = step1 + step2;
+
+      $('xr-prac-l1').textContent = `Bán ${formatSmartAmount(amt, A)} ${A} lấy ${B} (dùng Bid)`;
+      $('xr-prac-v1').textContent = `${formatSmartAmount(amt * bid, B)} ${B}`;
+      $('xr-prac-p1').innerHTML = `Qua trung gian: ${path1}`;
+
+      $('xr-prac-l2').textContent = `Bán ${formatSmartAmount(amt, B)} ${B} mua ${A} (dùng Ask)`;
+      $('xr-prac-v2').textContent = `${formatSmartAmount(amt / ask, A)} ${A}`;
+      $('xr-prac-p2').innerHTML = `Qua trung gian: ${path2}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      syncFeeLabels();
+      syncDefaultIrDiff();
+      renderAll();
+      fetchLiveRates(false);
+    });
+  </script>
+</body>
+</html>
